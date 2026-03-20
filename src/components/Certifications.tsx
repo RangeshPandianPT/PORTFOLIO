@@ -111,7 +111,7 @@ const Certifications = () => {
             🏆 Credentials & Recognition
           </Badge>
           <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            Certifications & <span className="gradient-text">Achievements</span>
+            Certifications & <span className="text-primary">Achievements</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Professional certifications and achievements demonstrating continuous learning and expertise

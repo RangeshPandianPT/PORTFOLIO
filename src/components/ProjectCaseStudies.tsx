@@ -27,14 +27,14 @@ const ProjectCaseStudies = () => {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-secondary/20 to-background">
+    <section className="py-20 bg-muted/30">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <Badge variant="outline" className="mb-4 glass-effect border-primary/30">
             📈 Case Studies
           </Badge>
           <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            Project <span className="gradient-text">Impact & Results</span>
+            Project <span className="text-primary">Impact & Results</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Real-world problems solved with measurable business impact and technical excellence
@@ -72,19 +72,19 @@ const ProjectCaseStudies = () => {
 
                 {/* Impact Metrics */}
                 <div className="space-y-6">
-                  <h4 className="text-xl font-semibold gradient-text flex items-center gap-2">
+                  <h4 className="text-xl font-semibold text-primary flex items-center gap-2">
                     📊 Measurable Impact
                   </h4>
                   <div className="grid md:grid-cols-2 gap-6">
                     {study.impact.map((impact, impactIndex) => (
-                      <Card key={impactIndex} className="glass-effect border-accent/30 bg-gradient-to-br from-accent/10 to-primary/5 hover:from-accent/20 hover:to-primary/10 transition-all duration-500 hover:scale-105 hover:shadow-lg hover:shadow-accent/20 group">
+                      <Card key={impactIndex} className="glass-effect border-accent/30 bg-primary/5 hover:bg-primary/10 transition-all duration-500 hover:scale-105 hover:shadow-lg hover:shadow-accent/20 group">
                         <CardContent className="p-6">
                           <div className="flex items-start gap-4">
                             <div className="flex items-center justify-center w-12 h-12 rounded-full bg-accent/20 text-accent group-hover:bg-accent/30 transition-colors duration-300">
                               {getIcon(impactIndex)}
                             </div>
                             <div className="flex-1">
-                              <div className="text-2xl font-bold gradient-text mb-1 group-hover:scale-105 transition-transform duration-300">{impact.metric}</div>
+                              <div className="text-2xl font-bold text-primary mb-1 group-hover:scale-105 transition-transform duration-300">{impact.metric}</div>
                               <div className="text-muted-foreground leading-relaxed">{impact.description}</div>
                             </div>
                           </div>
@@ -124,7 +124,7 @@ const ProjectCaseStudies = () => {
                   </Button>
                   {study.liveUrl && study.liveUrl !== '#' && (
                     <Button 
-                      className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 hover:scale-105 hover:shadow-lg hover:shadow-accent/30 transition-all duration-300"
+                      className="bg-primary hover:bg-primary/90 text-primary-foreground hover:scale-105 hover:shadow-lg hover:shadow-accent/30 transition-all duration-300"
                       asChild
                     >
                       <a href={study.liveUrl} target="_blank" rel="noopener noreferrer">

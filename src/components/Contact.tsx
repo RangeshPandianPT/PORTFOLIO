@@ -181,7 +181,7 @@ const Contact = () => {
             Get In Touch
           </Badge>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 px-4 break-words">
-            Let's <span className="gradient-text">Connect</span>
+            Let's <span className="text-primary">Connect</span>
           </h2>
           <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto px-4">
             I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology
@@ -244,7 +244,7 @@ const Contact = () => {
               <CardContent className="p-4 sm:p-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                  <span className="text-sm sm:text-base font-semibold gradient-text">Available for Work</span>
+                  <span className="text-sm sm:text-base font-semibold text-primary">Available for Work</span>
                 </div>
                 <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                   I'm currently open to new opportunities and exciting projects. 
@@ -334,7 +334,7 @@ const Contact = () => {
                   <Button 
                     type="submit" 
                     disabled={isSubmitting}
-                    className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transition-all duration-300 glow-effect disabled:opacity-50"
+                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300 glow-effect disabled:opacity-50"
                   >
                     <Send className="h-4 w-4 mr-2" />
                     {isSubmitting ? 'Sending...' : 'Send Message'}

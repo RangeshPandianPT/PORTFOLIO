@@ -54,8 +54,8 @@ const Experience = () => {
     <section id="experience" className="py-20 relative overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-r from-primary/10 to-accent/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-r from-accent/10 to-primary/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
       </div>
       
       <div className="container mx-auto px-4 sm:px-6">
@@ -65,7 +65,7 @@ const Experience = () => {
             Career Journey
           </Badge>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 px-4 break-words">
-            Professional <span className="gradient-text">Experience</span>
+            Professional <span className="text-primary">Experience</span>
           </h2>
           <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto px-4">
             A timeline of my professional journey and contributions in the tech industry
@@ -74,8 +74,8 @@ const Experience = () => {
 
         <div className="relative">
           {/* Enhanced Timeline Line with Gradient */}
-          <div className="absolute left-4 lg:left-1/2 lg:-translate-x-0.5 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-accent to-primary opacity-60 blur-sm" />
-          <div className="absolute left-4 lg:left-1/2 lg:-translate-x-0.5 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-accent to-primary" />
+          <div className="absolute left-4 lg:left-1/2 lg:-translate-x-0.5 top-0 bottom-0 w-1 bg-primary opacity-60 blur-sm" />
+          <div className="absolute left-4 lg:left-1/2 lg:-translate-x-0.5 top-0 bottom-0 w-0.5 bg-primary" />
 
           <div className="space-y-12">
             {experiences.map((exp, index) => {
@@ -90,8 +90,8 @@ const Experience = () => {
                 >
                   {/* Enhanced Timeline Dot with Icon */}
                   <div className="absolute left-2 sm:left-4 lg:left-1/2 lg:-translate-x-1/2 z-20">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-gradient-to-br bg-card border-2 sm:border-4 border-primary/20 rounded-full flex items-center justify-center animate-pulse-glow hover:scale-110 transition-transform duration-300">
-                      <div className={`w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 bg-gradient-to-r ${exp.color} rounded-full flex items-center justify-center`}>
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-card border-2 sm:border-4 border-primary/20 rounded-full flex items-center justify-center animate-pulse-glow hover:scale-110 transition-transform duration-300">
+                      <div className={`w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 ${exp.color} rounded-full flex items-center justify-center`}>
                         <IconComponent className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                       </div>
                     </div>
@@ -102,7 +102,7 @@ const Experience = () => {
                     <Card className="glass-effect border-border/50 hover:border-primary/40 transition-all duration-500 group hover:shadow-2xl hover:shadow-primary/10 transform hover:-translate-y-2">
                       <CardContent className="p-6 relative overflow-hidden">
                         {/* Subtle Background Gradient */}
-                        <div className={`absolute inset-0 bg-gradient-to-br ${exp.color} opacity-5 group-hover:opacity-10 transition-opacity duration-500`}></div>
+                        <div className={`absolute inset-0 ${exp.color} opacity-5 group-hover:opacity-10 transition-opacity duration-500`}></div>
                         
                         <div className="space-y-4 relative z-10">
                           <div className="flex flex-wrap items-center gap-2 justify-between">
@@ -121,7 +121,7 @@ const Experience = () => {
                               {exp.position}
                             </h3>
                             <div className="flex items-center gap-2 text-muted-foreground mb-3">
-                              <span className="font-medium gradient-text">{exp.company}</span>
+                              <span className="font-medium text-primary">{exp.company}</span>
                               <div className="flex items-center gap-1">
                                 <MapPin className="h-3 w-3" />
                                 <span className="text-sm">{exp.location}</span>
@@ -162,15 +162,15 @@ const Experience = () => {
           <Card className="glass-effect border-primary/20 hover:border-primary/40 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20 group">
             <CardContent className="p-6 sm:p-8 relative overflow-hidden">
               {/* Animated Background */}
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5 group-hover:from-primary/10 group-hover:to-accent/10 transition-all duration-500"></div>
+              <div className="absolute inset-0 bg-primary/5 group-hover:from-primary/10 group-hover:to-accent/10 transition-all duration-500"></div>
               
               <div className="relative z-10">
                 <div className="flex items-center justify-center mb-3">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-primary to-accent rounded-full flex items-center justify-center animate-pulse-glow">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center animate-pulse-glow">
                     <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </div>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold mb-3 gradient-text break-words">Looking for New Opportunities</h3>
+                <h3 className="text-xl sm:text-2xl font-bold mb-3 text-primary break-words">Looking for New Opportunities</h3>
                 <p className="text-muted-foreground mb-6 text-base sm:text-lg">
                   I'm currently open to full-time positions and exciting projects
                 </p>

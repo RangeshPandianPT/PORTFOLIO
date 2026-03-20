@@ -35,8 +35,8 @@ const About = () => {
     <section id="about" className="py-20 relative overflow-hidden">
       {/* Animated Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/3 left-1/3 w-96 h-96 bg-gradient-to-r from-primary/8 to-accent/8 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/3 right-1/3 w-80 h-80 bg-gradient-to-r from-accent/8 to-primary/8 rounded-full blur-3xl animate-pulse" style={{animationDelay: '3s'}}></div>
+        <div className="absolute top-1/3 left-1/3 w-96 h-96 bg-primary/8 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-1/3 right-1/3 w-80 h-80 bg-primary/8 rounded-full blur-3xl animate-pulse" style={{animationDelay: '3s'}}></div>
         
         {/* Floating geometric shapes */}
         <div className="absolute top-20 right-20 w-4 h-4 bg-primary/20 rotate-45 animate-spin-slow" />
@@ -50,7 +50,7 @@ const About = () => {
             👨‍💻 About Me
           </Badge>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 px-4 break-words">
-            About Me & My <span className="gradient-text">Journey</span>
+            About Me & My <span className="text-primary">Journey</span>
           </h2>
           <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto">
             My professional background and the experiences that shaped my development journey
@@ -61,7 +61,7 @@ const About = () => {
           {/* Left Content - Professional Story */}
           <div className="space-y-6 lg:space-y-8 animate-fade-in-up">
             <div>
-              <h3 className="text-xl sm:text-2xl font-bold mb-4 gradient-text">Professional Full Stack Developer</h3>
+              <h3 className="text-xl sm:text-2xl font-bold mb-4 text-primary">Professional Full Stack Developer</h3>
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-6">
                 With <strong className="text-foreground">2+ years of hands-on experience</strong> building scalable web applications and AI-driven solutions. Specialized in React ecosystem, Python data science, and modern development practices.
               </p>
@@ -80,7 +80,7 @@ const About = () => {
                   alt="Professional developer working on MacBook Pro"
                   className="w-full h-48 sm:h-56 md:h-64 object-cover hover:scale-110 transition-transform duration-700 group-hover:brightness-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent group-hover:from-primary/20 transition-all duration-500" />
+                <div className="absolute inset-0 bg-secondary/10 group-hover:from-primary/20 transition-all duration-500" />
                 <div className="absolute bottom-4 left-4 right-4">
                   <Badge variant="outline" className="glass-effect border-white/30 text-white bg-white/10 hover:scale-105 transition-transform duration-300">
                     ✨ Passionate Developer
@@ -98,7 +98,7 @@ const About = () => {
         <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-start">
           {/* Strengths */}
           <div className="space-y-6 sm:space-y-8 animate-fade-in-up" style={{animationDelay: '0.8s'}}>
-            <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 gradient-text">Core Strengths</h3>
+            <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-primary">Core Strengths</h3>
             <div className="space-y-6">
               {strengths.map((strength, index) => (
                 <Card 
@@ -108,7 +108,7 @@ const About = () => {
                 >
                   <CardContent className="p-6 relative overflow-hidden">
                     {/* Background glow */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                     
                     <div className="flex items-start gap-4 relative z-10">
                       <div className={`p-3 rounded-lg bg-secondary/20 ${strength.color} group-hover:scale-125 group-hover:rotate-12 transition-transform duration-300 animate-pulse-glow`}>
@@ -152,7 +152,7 @@ const About = () => {
             {/* Additional Info Card */}
             <Card className="glass-effect border-border/50 mt-8">
               <CardContent className="p-6">
-                <h4 className="text-lg font-semibold mb-4 gradient-text">Professional Focus</h4>
+                <h4 className="text-lg font-semibold mb-4 text-primary">Professional Focus</h4>
                 <ul className="space-y-2 text-muted-foreground">
                   <li className="flex items-center gap-2">
                     <div className="w-1.5 h-1.5 bg-primary rounded-full" />

@@ -12,7 +12,7 @@ const ProfessionalSummary = () => {
   ];
 
   return (
-    <Card className="glass-effect border-primary/20 bg-gradient-to-r from-primary/5 to-accent/5">
+    <Card className="glass-effect border-primary/20 bg-primary/5">
       <CardContent className="p-4 sm:p-6 lg:p-8">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8">
           <div className="flex-1">
@@ -25,7 +25,7 @@ const ProfessionalSummary = () => {
               </Badge>
             </div>
             
-            <h3 className="text-xl sm:text-2xl font-bold mb-3 gradient-text break-words">
+            <h3 className="text-xl sm:text-2xl font-bold mb-3 text-primary break-words">
               Full Stack Developer & Data Science Specialist
             </h3>
             
@@ -42,7 +42,7 @@ const ProfessionalSummary = () => {
                   <div className="flex items-center justify-center mb-2">
                     <metric.icon className="h-4 w-4 text-primary" />
                   </div>
-                  <div className="text-lg font-bold gradient-text">{metric.value}</div>
+                  <div className="text-lg font-bold text-primary">{metric.value}</div>
                   <div className="text-xs text-muted-foreground">{metric.label}</div>
                 </div>
               ))}
@@ -51,10 +51,10 @@ const ProfessionalSummary = () => {
 
           <div className="flex flex-col gap-3 w-full lg:w-auto">
             <Button 
-              className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 btn-hover-lift w-full lg:w-auto"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground btn-hover-lift w-full lg:w-auto"
               asChild
             >
-              <a href="https://drive.google.com/file/d/1UF5bw8OyP3tB9WI_Y-_-KISl3yLT8PqK/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+              <a href="https://drive.google.com/file/d/1jrB53z_1vlnPIjiSkQcLK7rr1ipPPlYt/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
                 <Download className="h-4 w-4 mr-2" />
                 Download Resume
               </a>

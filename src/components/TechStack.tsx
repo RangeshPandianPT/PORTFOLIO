@@ -57,7 +57,7 @@ const TechStack = () => {
             🛠️ Technical Proficiency
           </Badge>
           <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-            Tech Stack & <span className="gradient-text">Expertise Levels</span>
+            Tech Stack & <span className="text-primary">Expertise Levels</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Detailed breakdown of technical skills with proficiency levels and years of experience
@@ -68,7 +68,7 @@ const TechStack = () => {
           {techStack.map((category, categoryIndex) => (
             <Card key={categoryIndex} className="glass-effect border-border/50 hover:border-primary/30 transition-all duration-500 hover:scale-105 hover:shadow-xl hover:shadow-primary/10 group animate-fade-in">
               <CardContent className="p-6">
-                <h3 className="text-xl font-bold mb-6 gradient-text group-hover:scale-105 transition-transform duration-300">{category.category}</h3>
+                <h3 className="text-xl font-bold mb-6 text-primary group-hover:scale-105 transition-transform duration-300">{category.category}</h3>
                 
                 <div className="space-y-6">
                   {category.skills.map((skill, skillIndex) => (

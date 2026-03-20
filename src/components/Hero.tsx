@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Github, Linkedin, Mail, MapPin, Phone, ChevronDown, Instagram, Code } from 'lucide-react';
-import RangeshProfilePic from '/src/assets/rangesh-profile.jpg'; // Make sure this path is correct
+import RangeshProfilePic from '/src/assets/rangesh-profile.jpeg'; // Make sure this path is correct
 
 const Hero = () => {
   const [currentRole, setCurrentRole] = useState(0);
@@ -22,7 +22,7 @@ const Hero = () => {
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 pb-12 px-4 sm:px-6 lg:pt-24 lg:pb-16">
       {/* Background elements */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-secondary/20 to-muted/30" />
+      <div className="absolute inset-0 bg-secondary/10" />
       <div className="absolute inset-0">
         <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-3xl animate-pulse" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
@@ -43,13 +43,13 @@ const Hero = () => {
           {/* Left Content */}
           <div className="space-y-6 lg:space-y-8 animate-fade-in-up relative">
             {/* Subtle background glow */}
-            <div className="absolute -inset-4 bg-gradient-to-r from-primary/5 to-accent/5 rounded-2xl blur-xl -z-10" />
+            <div className="absolute -inset-4 bg-primary/5 rounded-2xl blur-xl -z-10" />
             <div>
               <Badge variant="outline" className="mb-4 text-xs sm:text-sm glass-effect border-primary/30 hover:border-primary/50 hover:scale-105 transition-all duration-300 animate-pulse-glow">
                 🚀 Building & Learning Every Day
               </Badge>
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-2 leading-tight whitespace-nowrap" style={{ animationDelay: '0.2s' }}>
-                <span className="gradient-text">RANGESHPANDIAN PT</span>
+                <span className="text-primary">RANGESHPANDIAN PT</span>
               </h1>
               <p className="text-lg sm:text-xl lg:text-2xl text-muted-foreground mb-3 lg:mb-4 font-medium animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
                 Full Stack Developer • Data Scientist
@@ -86,7 +86,7 @@ const Hero = () => {
             <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 animate-fade-in-up" style={{ animationDelay: '1s' }}>
               <Button 
                 size="lg" 
-                className="w-full sm:w-auto bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transition-all duration-300 glow-effect btn-hover-lift hover:scale-105 hover:shadow-2xl hover:shadow-primary/20 animate-pulse-glow"
+                className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300 glow-effect btn-hover-lift hover:scale-105 hover:shadow-2xl hover:shadow-primary/20 animate-pulse-glow"
                 onClick={() => scrollToSection('contact')}
               >
                 Let's Chat! ☕
@@ -165,7 +165,7 @@ const Hero = () => {
                   alt="Rangesh Pandian PT Profile Picture"
                   className="w-full h-full object-cover hover:scale-110 transition-transform duration-700 group-hover:brightness-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-accent/10 group-hover:from-primary/30 group-hover:to-accent/20 transition-all duration-500" />
+                <div className="absolute inset-0 bg-secondary/10 group-hover:bg-primary/20 transition-all duration-500" />
                 <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 right-2 sm:right-4 glass-effect p-2 sm:p-4 rounded-lg border border-white/20 group-hover:border-white/40 transition-all duration-300 transform group-hover:scale-105">
                   <p className="text-white text-xs sm:text-sm font-medium">"Code is poetry written in logic."</p>
                 </div>
@@ -178,7 +178,7 @@ const Hero = () => {
               <div className="absolute bottom-1/3 -left-6 w-4 h-4 bg-accent/50 rounded-full" />
 
               {/* Glow effect on hover */}
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
+              <div className="absolute inset-0 bg-primary/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
             </div>
           </div>
         </div>

@@ -3,6 +3,8 @@ import { Button } from '@/components/ui/button';
 import { Menu, X, Download, Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 
+import RangeshProfilePic from '/src/assets/rangesh-profile.jpeg';
+
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -51,9 +53,15 @@ const Navigation = () => {
           {/* Logo */}
           <button 
             onClick={() => scrollToSection('home')}
-            className="text-xl font-bold gradient-text hover:scale-105 transition-transform duration-300"
+            className="flex items-center gap-2 hover:scale-105 transition-transform duration-300"
           >
-            RP
+            <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+              <img 
+                src={RangeshProfilePic} 
+                alt="Rangesh Profile" 
+                className="w-full h-full object-cover"
+              />
+            </div>
           </button>
 
           {/* Desktop Navigation */}
@@ -94,14 +102,14 @@ const Navigation = () => {
               className="glass-effect border-primary/30 hover:bg-primary/10"
               asChild
             >
-              <a href="https://drive.google.com/file/d/1UF5bw8OyP3tB9WI_Y-_-KISl3yLT8PqK/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+              <a href="https://drive.google.com/file/d/1jrB53z_1vlnPIjiSkQcLK7rr1ipPPlYt/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
                 <Download className="h-4 w-4 mr-2" />
                 Resume
               </a>
             </Button>
             <Button 
               size="sm"
-              className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transition-all duration-300"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300"
               onClick={() => scrollToSection('contact')}
             >
               Hire Me
@@ -162,14 +170,14 @@ const Navigation = () => {
                   className="glass-effect border-primary/30"
                   asChild
                 >
-                  <a href="https://drive.google.com/file/d/1UF5bw8OyP3tB9WI_Y-_-KISl3yLT8PqK/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                  <a href="https://drive.google.com/file/d/1jrB53z_1vlnPIjiSkQcLK7rr1ipPPlYt/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
                     <Download className="h-4 w-4 mr-2" />
                     Download Resume
                   </a>
                 </Button>
                 <Button 
                   size="sm"
-                  className="bg-gradient-to-r from-primary to-accent"
+                  className="bg-primary text-primary-foreground"
                   onClick={() => scrollToSection('contact')}
                 >
                   Hire Me

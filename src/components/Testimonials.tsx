@@ -40,14 +40,14 @@ const Testimonials = () => {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-b from-background to-secondary/10">
+    <section className="py-20 bg-muted/30">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <Badge variant="outline" className="mb-4 glass-effect border-primary/30">
             💬 Client Testimonials
           </Badge>
           <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            What <span className="gradient-text">Clients Say</span>
+            What <span className="text-primary">Clients Say</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Real feedback from clients and collaborators on project outcomes and professional experience
@@ -98,19 +98,19 @@ const Testimonials = () => {
         <div className="mt-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
             <div className="text-center">
-              <div className="text-3xl font-bold gradient-text mb-2">98%</div>
+              <div className="text-3xl font-bold text-primary mb-2">98%</div>
               <div className="text-sm text-muted-foreground">Client Satisfaction</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold gradient-text mb-2">24h</div>
+              <div className="text-3xl font-bold text-primary mb-2">24h</div>
               <div className="text-sm text-muted-foreground">Average Response</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold gradient-text mb-2">100%</div>
+              <div className="text-3xl font-bold text-primary mb-2">100%</div>
               <div className="text-sm text-muted-foreground">On-Time Delivery</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold gradient-text mb-2">15+</div>
+              <div className="text-3xl font-bold text-primary mb-2">15+</div>
               <div className="text-sm text-muted-foreground">Projects Completed</div>
             </div>
           </div>

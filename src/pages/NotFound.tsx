@@ -12,14 +12,14 @@ const NotFound = () => {
   ];
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-secondary/20 to-muted/30 px-6">
+    <div className="min-h-screen flex items-center justify-center bg-secondary/10 px-6">
       <Card className="w-full max-w-md glass-effect border-border/50">
         <CardHeader className="text-center space-y-4">
           <div className="w-20 h-20 mx-auto bg-primary/10 rounded-full flex items-center justify-center">
             <AlertCircle className="h-10 w-10 text-primary" />
           </div>
           <div>
-            <CardTitle className="text-3xl font-bold gradient-text mb-2">404</CardTitle>
+            <CardTitle className="text-3xl font-bold text-primary mb-2">404</CardTitle>
             <CardDescription className="text-lg">
               Oops! The page you're looking for doesn't exist.
             </CardDescription>
@@ -48,7 +48,7 @@ const NotFound = () => {
           </div>
           
           <Button 
-            className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transition-all duration-300"
+            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300"
             asChild
           >
             <a href="/">

@@ -45,14 +45,14 @@ const AvailabilityScheduler = () => {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-background to-primary/5">
+    <section className="py-20 bg-secondary/10">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <Badge variant="outline" className="mb-4 glass-effect border-primary/30">
             📅 Schedule a Meeting
           </Badge>
           <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            Let's <span className="gradient-text">Connect</span>
+            Let's <span className="text-primary">Connect</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Available for consultations, project discussions, and collaboration opportunities. 
@@ -172,7 +172,7 @@ const AvailabilityScheduler = () => {
             {/* Quick Actions */}
             <div className="space-y-3">
               <Button 
-                className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 btn-hover-lift"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground btn-hover-lift"
                 asChild
               >
                 <a href="https://calendly.com/rangeshpandian" target="_blank" rel="noopener noreferrer">

@@ -78,7 +78,7 @@ const Education = () => {
             Academic Journey
           </Badge>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 px-4 break-words">
-            Education & <span className="gradient-text">Certifications</span>
+            Education & <span className="text-primary">Certifications</span>
           </h2>
           <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto px-4">
             My academic background and continuous learning journey in technology
@@ -198,7 +198,7 @@ const Education = () => {
             {/* Learning Philosophy Card */}
             <Card className="glass-effect border-primary/20 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 transition-all duration-500 group">
               <CardContent className="p-4 sm:p-6">
-                <h4 className="text-base sm:text-lg font-semibold mb-3 gradient-text group-hover:scale-105 transition-transform duration-300">Continuous Learning</h4>
+                <h4 className="text-base sm:text-lg font-semibold mb-3 text-primary group-hover:scale-105 transition-transform duration-300">Continuous Learning</h4>
                 <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                   I believe in lifelong learning and staying updated with the latest technologies. 
                   Currently expanding my knowledge in cloud computing, DevOps, and advanced data science techniques.
@@ -217,28 +217,28 @@ const Education = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           <Card className="glass-effect border-primary/20 text-center hover:scale-105 hover:shadow-lg hover:shadow-primary/20 transition-all duration-500 group">
             <CardContent className="p-3 sm:p-4">
-              <div className="text-xl sm:text-2xl font-bold gradient-text mb-1 group-hover:scale-110 transition-transform duration-300">2028</div>
+              <div className="text-xl sm:text-2xl font-bold text-primary mb-1 group-hover:scale-110 transition-transform duration-300">2028</div>
               <div className="text-xs sm:text-sm text-muted-foreground group-hover:text-primary transition-colors duration-300">Expected Graduation</div>
             </CardContent>
           </Card>
           
           <Card className="glass-effect border-accent/20 text-center hover:scale-105 hover:shadow-lg hover:shadow-accent/20 transition-all duration-500 group">
             <CardContent className="p-3 sm:p-4">
-              <div className="text-xl sm:text-2xl font-bold gradient-text mb-1 group-hover:scale-110 transition-transform duration-300">3+</div>
+              <div className="text-xl sm:text-2xl font-bold text-primary mb-1 group-hover:scale-110 transition-transform duration-300">3+</div>
               <div className="text-xs sm:text-sm text-muted-foreground group-hover:text-accent transition-colors duration-300">Certifications</div>
             </CardContent>
           </Card>
           
           <Card className="glass-effect border-primary/20 text-center hover:scale-105 hover:shadow-lg hover:shadow-primary/20 transition-all duration-500 group">
             <CardContent className="p-3 sm:p-4">
-              <div className="text-xl sm:text-2xl font-bold gradient-text mb-1 group-hover:scale-110 transition-transform duration-300">CSE</div>
+              <div className="text-xl sm:text-2xl font-bold text-primary mb-1 group-hover:scale-110 transition-transform duration-300">CSE</div>
               <div className="text-xs sm:text-sm text-muted-foreground group-hover:text-primary transition-colors duration-300">Specialization</div>
             </CardContent>
           </Card>
           
           <Card className="glass-effect border-accent/20 text-center hover:scale-105 hover:shadow-lg hover:shadow-accent/20 transition-all duration-500 group">
             <CardContent className="p-3 sm:p-4">
-              <div className="text-xl sm:text-2xl font-bold gradient-text mb-1 group-hover:scale-110 transition-transform duration-300">4+</div>
+              <div className="text-xl sm:text-2xl font-bold text-primary mb-1 group-hover:scale-110 transition-transform duration-300">4+</div>
               <div className="text-xs sm:text-sm text-muted-foreground group-hover:text-accent transition-colors duration-300">Years of Study</div>
             </CardContent>
           </Card>

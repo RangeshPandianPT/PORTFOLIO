@@ -54,8 +54,8 @@ const Skills = () => {
     <section id="skills" className="py-20 relative overflow-hidden">
       {/* Animated Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-r from-primary/5 to-accent/5 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-gradient-to-r from-accent/5 to-primary/5 rounded-full blur-3xl animate-pulse" style={{animationDelay: '3s'}}></div>
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-primary/5 rounded-full blur-3xl animate-pulse" style={{animationDelay: '3s'}}></div>
         
         {/* Floating tech icons */}
         <div className="absolute top-20 left-10 text-2xl animate-bounce" style={{animationDelay: '1s'}}>⚛️</div>
@@ -70,7 +70,7 @@ const Skills = () => {
             💻 Technical Expertise
           </Badge>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 animate-fade-in-up px-4 break-words" style={{animationDelay: '0.2s'}}>
-            Skills & <span className="gradient-text hover:scale-105 transition-transform duration-300 inline-block">Technologies</span>
+            Skills & <span className="text-primary hover:scale-105 transition-transform duration-300 inline-block">Technologies</span>
           </h2>
           <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto animate-fade-in-up px-4" style={{animationDelay: '0.4s'}}>
             A comprehensive overview of my technical skills and proficiency levels
@@ -85,10 +85,10 @@ const Skills = () => {
               style={{animationDelay: `${categoryIndex * 0.1}s`}}
             >
               {/* Background gradient on hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               
               <CardContent className="p-3 sm:p-4 relative z-10">
-                <h3 className="text-base sm:text-lg font-bold mb-3 sm:mb-4 gradient-text group-hover:scale-105 transition-transform duration-300 break-words">{category.title}</h3>
+                <h3 className="text-base sm:text-lg font-bold mb-3 sm:mb-4 text-primary group-hover:scale-105 transition-transform duration-300 break-words">{category.title}</h3>
                 
                 <div className="space-y-4">
                   {category.skills.map((skill, skillIndex) => (
@@ -121,7 +121,7 @@ const Skills = () => {
                         />
                         {/* Animated shine effect */}
                         <div 
-                          className="absolute top-0 left-0 h-1.5 w-8 bg-gradient-to-r from-transparent via-white/50 to-transparent transform -skew-x-12 group-hover/skill:animate-pulse"
+                          className="absolute top-0 left-0 h-1.5 w-8 bg-secondary/10 transform -skew-x-12 group-hover/skill:animate-pulse"
                           style={{
                             animation: `slideInRight 2s ease-out ${(categoryIndex * 0.3) + (skillIndex * 0.15)}s infinite`
                           }}
@@ -159,21 +159,21 @@ const Skills = () => {
         <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 px-4">
           <Card className="glass-effect border-primary/20 text-center hover:scale-105 hover:shadow-lg hover:shadow-primary/20 transition-all duration-500 group">
             <CardContent className="p-4 sm:p-6">
-              <div className="text-2xl sm:text-3xl font-bold gradient-text mb-2 group-hover:scale-110 transition-transform duration-300">10+</div>
+              <div className="text-2xl sm:text-3xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform duration-300">10+</div>
               <div className="text-muted-foreground group-hover:text-primary transition-colors duration-300">Programming Languages</div>
             </CardContent>
           </Card>
           
           <Card className="glass-effect border-accent/20 text-center hover:scale-105 hover:shadow-lg hover:shadow-accent/20 transition-all duration-500 group">
             <CardContent className="p-4 sm:p-6">
-              <div className="text-2xl sm:text-3xl font-bold gradient-text mb-2 group-hover:scale-110 transition-transform duration-300">15+</div>
+              <div className="text-2xl sm:text-3xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform duration-300">15+</div>
               <div className="text-sm sm:text-base text-muted-foreground group-hover:text-accent transition-colors duration-300">Frameworks & Tools</div>
             </CardContent>
           </Card>
           
           <Card className="glass-effect border-primary/20 text-center hover:scale-105 hover:shadow-lg hover:shadow-primary/20 transition-all duration-500 group">
             <CardContent className="p-4 sm:p-6">
-              <div className="text-2xl sm:text-3xl font-bold gradient-text mb-2 group-hover:scale-110 transition-transform duration-300">5+</div>
+              <div className="text-2xl sm:text-3xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform duration-300">5+</div>
               <div className="text-muted-foreground group-hover:text-primary transition-colors duration-300">Completed Projects</div>
             </CardContent>
           </Card>

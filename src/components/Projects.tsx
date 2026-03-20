@@ -44,11 +44,11 @@ const Projects = () => {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-b from-background to-secondary/20 relative overflow-hidden" id="projects">
+    <section className="py-20 bg-muted/30 relative overflow-hidden" id="projects">
       {/* Animated Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-gradient-to-r from-primary/10 to-accent/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-gradient-to-r from-accent/10 to-primary/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
         
         {/* Floating elements */}
         <div className="absolute top-20 left-20 w-2 h-2 bg-primary/30 rounded-full animate-bounce" style={{animationDelay: '1s'}} />
@@ -62,7 +62,7 @@ const Projects = () => {
             💻 Portfolio
           </Badge>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 animate-fade-in-up px-4 break-words" style={{animationDelay: '0.2s'}}>
-            <span className="gradient-text hover:scale-105 transition-transform duration-300 inline-block">Featured Projects</span>
+            <span className="text-primary hover:scale-105 transition-transform duration-300 inline-block">Featured Projects</span>
           </h2>
           <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up px-4" style={{animationDelay: '0.4s'}}>
             Showcasing innovative solutions and technical expertise through featured projects and cutting-edge applications
@@ -77,7 +77,7 @@ const Projects = () => {
               style={{animationDelay: `${index * 0.2}s`}}
             >
               {/* Background glow effect */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <CardHeader>
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-2">
@@ -136,7 +136,7 @@ const Projects = () => {
                     {project.liveUrl && project.liveUrl !== '#' && (
                       <Button 
                         size="sm"
-                        className="w-full sm:flex-1 bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transition-all duration-300"
+                        className="w-full sm:flex-1 bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300"
                         asChild
                       >
                         <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
@@ -160,7 +160,7 @@ const Projects = () => {
               alt="Modern developer workspace with iMac setup"
               className="w-full h-48 sm:h-56 md:h-64 lg:h-80 object-cover hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-accent/20" />
+            <div className="absolute inset-0 bg-primary/10" />
             <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6">
               <div className="glass-effect p-4 sm:p-6 rounded-xl border border-white/20">
                 <h3 className="text-base sm:text-lg lg:text-xl font-bold text-white mb-2">Professional Development Environment</h3>
@@ -179,7 +179,7 @@ const Projects = () => {
 
         {/* Call to Action */}
         <div className="text-center px-4">
-          <Card className="glass-effect border-primary/20 bg-gradient-to-r from-primary/5 to-accent/5 max-w-2xl mx-auto">
+          <Card className="glass-effect border-primary/20 bg-primary/5 max-w-2xl mx-auto">
             <CardContent className="p-6 sm:p-8">
               <h3 className="text-xl sm:text-2xl font-bold mb-4 break-words">Interested in collaboration?</h3>
               <p className="text-sm sm:text-base text-muted-foreground mb-6">
@@ -187,7 +187,7 @@ const Projects = () => {
               </p>
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center">
                 <Button 
-                  className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transition-all duration-300 glow-effect"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300 glow-effect"
                   onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   <ExternalLink className="h-4 w-4 mr-2" />

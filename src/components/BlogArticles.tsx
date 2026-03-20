@@ -86,14 +86,14 @@ const BlogArticles = () => {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-secondary/10 to-background">
+    <section className="py-20 bg-muted/30">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <Badge variant="outline" className="mb-4 glass-effect border-primary/30">
             📝 Technical Writing
           </Badge>
           <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            Blog & <span className="gradient-text">Technical Articles</span>
+            Blog & <span className="text-primary">Technical Articles</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Sharing knowledge through technical articles and development insights. 
@@ -202,28 +202,28 @@ const BlogArticles = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
           <Card className="glass-effect border-primary/20 text-center">
             <CardContent className="p-4">
-              <div className="text-2xl font-bold gradient-text mb-1">15+</div>
+              <div className="text-2xl font-bold text-primary mb-1">15+</div>
               <div className="text-xs text-muted-foreground">Articles Published</div>
             </CardContent>
           </Card>
           
           <Card className="glass-effect border-accent/20 text-center">
             <CardContent className="p-4">
-              <div className="text-2xl font-bold gradient-text mb-1">10k+</div>
+              <div className="text-2xl font-bold text-primary mb-1">10k+</div>
               <div className="text-xs text-muted-foreground">Total Views</div>
             </CardContent>
           </Card>
           
           <Card className="glass-effect border-primary/20 text-center">
             <CardContent className="p-4">
-              <div className="text-2xl font-bold gradient-text mb-1">6</div>
+              <div className="text-2xl font-bold text-primary mb-1">6</div>
               <div className="text-xs text-muted-foreground">Tech Categories</div>
             </CardContent>
           </Card>
           
           <Card className="glass-effect border-accent/20 text-center">
             <CardContent className="p-4">
-              <div className="text-2xl font-bold gradient-text mb-1">9.2</div>
+              <div className="text-2xl font-bold text-primary mb-1">9.2</div>
               <div className="text-xs text-muted-foreground">Avg. Read Time</div>
             </CardContent>
           </Card>
