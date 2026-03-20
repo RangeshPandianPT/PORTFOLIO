@@ -38,10 +38,7 @@
 
     --radius: 0.75rem;
 
-    /* Custom Design Tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
-    --gradient-secondary: linear-gradient(135deg, hsl(210 40% 95%), hsl(220 14% 96%));
-    --gradient-hero: linear-gradient(135deg, hsl(210 40% 98%), hsl(262 83% 95%));
+    /* Custom Design Tokens Removed for Solid Aesthetics */
     
     /* Glowing Effects */
     --glow-primary: 0 0 40px hsl(var(--primary) / 0.2);
@@ -84,10 +81,7 @@
     --input: 240 6% 15%;
     --ring: 262 83% 58%;
 
-    /* Dark Mode Custom Tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
-    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--muted)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--background)), hsl(var(--secondary)));
+    /* Dark Mode Custom Tokens Removed */
     
     /* Dark Mode Glowing Effects */
     --glow-primary: 0 0 40px hsl(var(--primary) / 0.3);
@@ -109,12 +103,10 @@
 
 @layer components {
   /* Custom Component Styles */
-  .gradient-text {
-    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
-  }
+
   
   .glow-effect {
-    box-shadow: var(--glow-primary);
+    box-shadow: 0 4px 14px 0 hsl(var(--primary) / 0.15);
   }
   
   .glass-effect {
