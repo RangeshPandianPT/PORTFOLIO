@@ -1,143 +1,132 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ExternalLink, Github, BarChart, TrendingUp, Users, Zap } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { ExternalLink, Github } from 'lucide-react';
 
 const ProjectCaseStudies = () => {
   const caseStudies = [
     {
-      title: 'HarvAI - Agricultural Intelligence Platform',
-      problem: 'Small-scale farmers lacked access to modern agricultural insights, leading to reduced crop yields and inefficient resource usage.',
-      solution: 'Developed an AI-powered platform providing real-time crop monitoring, pest prediction, and yield forecasting using machine learning algorithms.',
+      title: 'Explainable Multi-Agent Ensemble for Liver Fibrosis Staging',
+      problem: 'Manual histopathological staging of liver fibrosis is time-consuming, subjective, and prone to inter-observer disagreement — making early diagnosis inconsistent.',
+      solution: 'Built a multi-agent ensemble using Vision Transformers (ViT-B-16) and Deep CNNs (ResNet50, EfficientNet-V2) with CLAHE preprocessing and Grad-CAM XAI to automate staging with interpretable visual evidence.',
       impact: [
-        { metric: '30% Increase', description: 'in crop yield predictions accuracy' },
-        { metric: '50% Reduction', description: 'in water usage through smart irrigation' }
+        { metric: '99.05% accuracy', description: 'on histopathological image classification' },
+        { metric: "Cohen's Kappa 0.975", description: 'significantly reducing inter-observer disagreement' }
       ],
-      technologies: ['Python', 'TensorFlow', 'React', 'IoT Sensors', 'Real-time Analytics'],
-      githubUrl: '#',
-      liveUrl: 'https://harv-ai.netlify.app/',
-      featured: true
+      technologies: ['Python', 'Vision Transformers', 'ResNet50', 'EfficientNet-V2', 'XAI', 'Grad-CAM', 'Deep Learning'],
+      githubUrl: 'https://github.com/RangeshPandianPT/Liver-fibrosis-staging.git',
+      liveUrl: ''
+    },
+    {
+      title: 'Operating Systems Virtual Laboratory (OS VLab)',
+      problem: 'OS concepts like scheduling, memory allocation, and deadlock detection are difficult to understand without hands-on simulation — most learning is purely theoretical.',
+      solution: 'Architected an interactive simulation framework that visualizes process scheduling, memory allocation strategies, disk I/O, concurrency control, and deadlock detection in real time.',
+      impact: [
+        { metric: 'Interactive', description: 'visualization of 5+ core OS mechanisms' },
+        { metric: 'Simulation-driven', description: 'analysis of system performance and synchronization' }
+      ],
+      technologies: ['System Simulation', 'Process Scheduling', 'Memory Management', 'Concurrency', 'OS Concepts'],
+      githubUrl: 'https://github.com/RangeshPandianPT/OS_Vlab.git',
+      liveUrl: 'https://os-vlab.netlify.app/'
+    },
+    {
+      title: 'MediVerify — AI Medicine Authentication Platform',
+      problem: 'Counterfeit pharmaceuticals are a global health risk, yet most verification methods are manual, slow, and not accessible at the point of sale.',
+      solution: 'Designed and deployed an AI-powered web app using computer vision-based image analysis and lightweight inference pipelines to authenticate medicines in real time.',
+      impact: [
+        { metric: 'Real-time', description: 'counterfeit detection using computer vision inference' },
+        { metric: 'Production-grade', description: 'deployment with privacy-aware verification workflows' }
+      ],
+      technologies: ['Python', 'Computer Vision', 'AI/ML', 'Web Development', 'Counterfeit Detection'],
+      githubUrl: 'https://github.com/RangeshPandianPT/MediVerify.git',
+      liveUrl: ''
     }
   ];
 
-  const getIcon = (index: number) => {
-    const icons = [TrendingUp, BarChart, Users, Zap];
-    const IconComponent = icons[index % icons.length];
-    return <IconComponent className="h-4 w-4" />;
-  };
-
   return (
-    <section className="py-20 bg-muted/30">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <Badge variant="outline" className="mb-4 glass-effect border-primary/30">
-            📈 Case Studies
-          </Badge>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            Project <span className="text-primary">Impact & Results</span>
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Real-world problems solved with measurable business impact and technical excellence
+    <section className="py-16 sm:py-20 bg-muted/20">
+      <div className="container mx-auto px-4 sm:px-6">
+
+        {/* Section Header */}
+        <div className="mb-10 sm:mb-14">
+          <p className="text-sm font-medium text-primary uppercase tracking-widest mb-2">Deep Dive</p>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-4">Project Breakdown</h2>
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl">
+            A closer look at key projects — the problem, the approach, and the outcome.
           </p>
         </div>
 
-        <div className="space-y-12 max-w-6xl mx-auto">
+        <div className="space-y-6">
           {caseStudies.map((study, index) => (
-            <Card key={index} className="glass-effect border-border/50 hover:border-primary/30 transition-all duration-500 group hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/10">
-              <CardHeader>
-                <div className="flex items-start justify-between mb-4">
-                  <CardTitle className="text-2xl font-bold group-hover:text-primary transition-colors">
-                    {study.title}
-                  </CardTitle>
-                  {study.featured && (
-                    <Badge variant="outline" className="border-primary/30 bg-primary/10">
-                      ⭐ Featured Case Study
-                    </Badge>
-                  )}
-                </div>
-              </CardHeader>
+            <Card key={index} className="border-border/60 hover:border-primary/30 hover:-translate-y-0.5 transition-all duration-300 shadow-sm hover:shadow-md">
+              <CardContent className="p-6 sm:p-8 space-y-7">
 
-              <CardContent className="space-y-8">
+                {/* Title */}
+                <h3 className="text-lg sm:text-xl font-bold">{study.title}</h3>
+
                 {/* Problem & Solution */}
-                <div className="grid md:grid-cols-2 gap-8">
-                  <div className="space-y-4">
-                    <h4 className="text-lg font-semibold text-red-500">🎯 Problem</h4>
-                    <p className="text-muted-foreground leading-relaxed">{study.problem}</p>
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">Problem</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{study.problem}</p>
                   </div>
-                  <div className="space-y-4">
-                    <h4 className="text-lg font-semibold text-green-500">💡 Solution</h4>
-                    <p className="text-muted-foreground leading-relaxed">{study.solution}</p>
+                  <div>
+                    <h4 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">Solution</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{study.solution}</p>
                   </div>
                 </div>
 
-                {/* Impact Metrics */}
-                <div className="space-y-6">
-                  <h4 className="text-xl font-semibold text-primary flex items-center gap-2">
-                    📊 Measurable Impact
-                  </h4>
-                  <div className="grid md:grid-cols-2 gap-6">
-                    {study.impact.map((impact, impactIndex) => (
-                      <Card key={impactIndex} className="glass-effect border-accent/30 bg-primary/5 hover:bg-primary/10 transition-all duration-500 hover:scale-105 hover:shadow-lg hover:shadow-accent/20 group">
-                        <CardContent className="p-6">
-                          <div className="flex items-start gap-4">
-                            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-accent/20 text-accent group-hover:bg-accent/30 transition-colors duration-300">
-                              {getIcon(impactIndex)}
-                            </div>
-                            <div className="flex-1">
-                              <div className="text-2xl font-bold text-primary mb-1 group-hover:scale-105 transition-transform duration-300">{impact.metric}</div>
-                              <div className="text-muted-foreground leading-relaxed">{impact.description}</div>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
+                {/* Impact */}
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">Results</h4>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {study.impact.map((item, i) => (
+                      <div key={i} className="flex items-start gap-3 p-4 border border-border/60 rounded-lg bg-background">
+                        <div className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
+                        <div>
+                          <div className="font-semibold text-sm">{item.metric}</div>
+                          <div className="text-xs text-muted-foreground mt-0.5">{item.description}</div>
+                        </div>
+                      </div>
                     ))}
                   </div>
                 </div>
 
                 {/* Technologies */}
-                <div className="space-y-4">
-                  <h4 className="text-lg font-semibold">🛠️ Technologies Used</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {study.technologies.map((tech, techIndex) => (
-                      <Badge 
-                        key={techIndex} 
-                        variant="secondary" 
-                        className="bg-secondary/50 hover:bg-secondary/70 transition-colors"
-                      >
-                        {tech}
-                      </Badge>
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">Technologies</h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {study.technologies.map((tech, i) => (
+                      <Badge key={i} variant="secondary" className="text-xs">{tech}</Badge>
                     ))}
                   </div>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex gap-4 pt-6">
-                  <Button 
-                    variant="outline" 
-                    className="glass-effect border-primary/30 hover:bg-primary/10 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 transition-all duration-300"
-                    asChild
-                  >
-                    <a href={study.githubUrl} target="_blank" rel="noopener noreferrer">
-                      <Github className="h-4 w-4 mr-2" />
-                      View Source Code
-                    </a>
-                  </Button>
-                  {study.liveUrl && study.liveUrl !== '#' && (
-                    <Button 
-                      className="bg-primary hover:bg-primary/90 text-primary-foreground hover:scale-105 hover:shadow-lg hover:shadow-accent/30 transition-all duration-300"
-                      asChild
-                    >
+                {/* Buttons */}
+                <div className="flex flex-wrap gap-3 pt-1">
+                  {study.githubUrl && (
+                    <Button variant="outline" size="sm" asChild>
+                      <a href={study.githubUrl} target="_blank" rel="noopener noreferrer">
+                        <Github className="h-3.5 w-3.5 mr-1.5" />
+                        Source Code
+                      </a>
+                    </Button>
+                  )}
+                  {study.liveUrl && (
+                    <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground" asChild>
                       <a href={study.liveUrl} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="h-4 w-4 mr-2" />
+                        <ExternalLink className="h-3.5 w-3.5 mr-1.5" />
                         Live Demo
                       </a>
                     </Button>
                   )}
                 </div>
+
               </CardContent>
             </Card>
           ))}
         </div>
+
       </div>
     </section>
   );

@@ -1,130 +1,89 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 
 const Skills = () => {
   const skillCategories = [
     {
-      title: 'Frontend Technologies',
+      title: 'Frontend',
       skills: [
-        { name: 'CSS', level: 90, icon: '🎨' },
-        { name: 'JavaScript', level: 88, icon: '⚡' },
-        { name: 'React', level: 85, icon: '⚛️' },
-        { name: 'HTML', level: 95, icon: '🌐' },
-        { name: 'Tailwind', level: 90, icon: '💨' }
+        { name: 'HTML', level: 95 },
+        { name: 'CSS', level: 90 },
+        { name: 'JavaScript', level: 88 },
+        { name: 'React', level: 85 },
+        { name: 'Tailwind CSS', level: 90 }
       ]
     },
     {
       title: 'Programming Languages',
       skills: [
-        { name: 'Java', level: 75, icon: '☕' },
-        { name: 'Python', level: 85, icon: '🐍' },
-        { name: 'C', level: 95, icon: '🔧' },
-        { name: 'C++', level: 95, icon: '⚙️' }
+        { name: 'C / C++', level: 95 },
+        { name: 'Python', level: 85 },
+        { name: 'Java', level: 75 }
       ]
     },
     {
       title: 'Backend & Database',
       skills: [
-        { name: 'SQL', level: 80, icon: '🗄️' },
-        { name: 'MongoDB', level: 75, icon: '🍃' },
-        { name: 'Firebase', level: 80, icon: '🔥' },
-        { name: 'GitHub', level: 88, icon: '🐙' },
-        { name: 'Tableau', level: 75, icon: '📊' }
+        { name: 'Node.js', level: 85 },
+        { name: 'SQL', level: 80 },
+        { name: 'MongoDB', level: 75 },
+        { name: 'Firebase', level: 80 }
       ]
     },
     {
       title: 'Tools & Frameworks',
       skills: [
-        { name: 'Node.js', level: 85, icon: '🟢' },
-        { name: 'Angular', level: 75, icon: '🅰️' },
-        { name: 'Next.js', level: 80, icon: '▲' },
-        { name: 'Bootstrap', level: 85, icon: '🅱️' }
+        { name: 'GitHub', level: 88 },
+        { name: 'Next.js', level: 80 },
+        { name: 'Angular', level: 75 },
+        { name: 'Tableau', level: 75 }
       ]
     }
   ];
 
-  const getSkillColor = (level: number) => {
-    if (level >= 85) return 'bg-primary';
-    if (level >= 75) return 'bg-accent';
-    return 'bg-secondary';
-  };
+  const additionalTech = [
+    'Flutter', 'Express.js', 'REST APIs', 'Git',
+    'Agile', 'Responsive Design', 'Data Visualization',
+    'Machine Learning', 'Bootstrap'
+  ];
 
   return (
-    <section id="skills" className="py-20 relative overflow-hidden">
-      {/* Animated Background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-primary/5 rounded-full blur-3xl animate-pulse" style={{animationDelay: '3s'}}></div>
-        
-        {/* Floating tech icons */}
-        <div className="absolute top-20 left-10 text-2xl animate-bounce" style={{animationDelay: '1s'}}>⚛️</div>
-        <div className="absolute top-40 right-20 text-2xl animate-bounce" style={{animationDelay: '2s'}}>🐍</div>
-        <div className="absolute bottom-32 left-20 text-2xl animate-bounce" style={{animationDelay: '3s'}}>🔥</div>
-        <div className="absolute bottom-20 right-10 text-2xl animate-bounce" style={{animationDelay: '4s'}}>⚡</div>
-      </div>
-      
+    <section id="skills" className="py-16 sm:py-20">
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-12 sm:mb-16 animate-fade-in-up">
-          <Badge variant="outline" className="mb-4 glass-effect border-primary/30 hover:border-primary/50 transition-all duration-300 animate-pulse-glow text-xs sm:text-sm">
-            💻 Technical Expertise
-          </Badge>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 animate-fade-in-up px-4 break-words" style={{animationDelay: '0.2s'}}>
-            Skills & <span className="text-primary hover:scale-105 transition-transform duration-300 inline-block">Technologies</span>
+
+        {/* Section Header */}
+        <div className="mb-10 sm:mb-14">
+          <p className="text-sm font-medium text-primary uppercase tracking-widest mb-2">Skills</p>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+            Technologies & Tools
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto animate-fade-in-up px-4" style={{animationDelay: '0.4s'}}>
-            A comprehensive overview of my technical skills and proficiency levels
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl">
+            A breakdown of the technologies I work with regularly and my proficiency in each.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {/* Skill Category Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {skillCategories.map((category, categoryIndex) => (
-            <Card 
-              key={categoryIndex} 
-              className="glass-effect border-border/50 hover:border-primary/30 transition-all duration-500 group hover:scale-105 hover:shadow-xl hover:shadow-primary/10 animate-fade-in-up relative overflow-hidden"
-              style={{animationDelay: `${categoryIndex * 0.1}s`}}
+            <Card
+              key={categoryIndex}
+              className="border-border/60 hover:border-primary/30 transition-colors duration-300 hover:shadow-sm"
             >
-              {/* Background gradient on hover */}
-              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              
-              <CardContent className="p-3 sm:p-4 relative z-10">
-                <h3 className="text-base sm:text-lg font-bold mb-3 sm:mb-4 text-primary group-hover:scale-105 transition-transform duration-300 break-words">{category.title}</h3>
-                
-                <div className="space-y-4">
+              <CardContent className="p-4 sm:p-5">
+                <h3 className="text-sm font-semibold text-primary uppercase tracking-wide mb-4">
+                  {category.title}
+                </h3>
+                <div className="space-y-3.5">
                   {category.skills.map((skill, skillIndex) => (
-                    <div 
-                      key={skillIndex} 
-                      className="space-y-2 hover:bg-secondary/20 p-2 rounded-lg transition-all duration-300 hover:scale-102 group/skill animate-fade-in-up"
-                      style={{animationDelay: `${(categoryIndex * 0.1) + (skillIndex * 0.05)}s`}}
-                    >
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm group-hover/skill:scale-125 group-hover/skill:rotate-12 transition-transform duration-300">{skill.icon}</span>
-                          <span className="font-medium text-sm group-hover/skill:text-primary transition-colors duration-300">{skill.name}</span>
-                        </div>
-                        <span className="text-xs text-muted-foreground font-mono group-hover/skill:text-primary transition-colors duration-300 group-hover/skill:scale-110">
-                          {skill.level}%
-                        </span>
+                    <div key={skillIndex} className="space-y-1">
+                      <div className="flex justify-between text-sm">
+                        <span className="font-medium">{skill.name}</span>
+                        <span className="text-xs text-muted-foreground tabular-nums">{skill.level}%</span>
                       </div>
-                      
-                      <div className="relative overflow-hidden group-hover/skill:scale-105 transition-transform duration-300">
-                        <Progress 
-                          value={skill.level} 
-                          className="h-1.5 bg-secondary"
-                        />
-                        <div 
-                          className={`absolute top-0 left-0 h-1.5 rounded-full transition-all duration-1000 ease-out hover:brightness-110 group-hover/skill:shadow-lg group-hover/skill:shadow-primary/30 ${getSkillColor(skill.level)}`}
-                          style={{ 
-                            width: `${skill.level}%`,
-                            animation: `slideInRight 1.5s ease-out ${(categoryIndex * 0.2) + (skillIndex * 0.1)}s both`
-                          }}
-                        />
-                        {/* Animated shine effect */}
-                        <div 
-                          className="absolute top-0 left-0 h-1.5 w-8 bg-secondary/10 transform -skew-x-12 group-hover/skill:animate-pulse"
-                          style={{
-                            animation: `slideInRight 2s ease-out ${(categoryIndex * 0.3) + (skillIndex * 0.15)}s infinite`
-                          }}
+                      <div className="h-1 bg-secondary rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-primary rounded-full"
+                          style={{ width: `${skill.level}%` }}
                         />
                       </div>
                     </div>
@@ -136,18 +95,16 @@ const Skills = () => {
         </div>
 
         {/* Additional Skills */}
-        <div className="mt-12 sm:mt-16">
-          <h3 className="text-xl sm:text-2xl font-bold text-center mb-6 sm:mb-8 px-4">Additional Technologies</h3>
-          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 px-4">
-            {[
-              'Flutter', 'MongoDB', 'Express.js', 'Node.js', 'Git', 'Agile', 
-              'REST APIs', 'Responsive Design', 'Data Visualization', 'Machine Learning'
-            ].map((tech, index) => (
-              <Badge 
+        <div className="mt-10 sm:mt-12">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-4">
+            Also worked with
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {additionalTech.map((tech, index) => (
+              <Badge
                 key={index}
-                variant="outline" 
-                className="glass-effect border-primary/20 hover:bg-primary/10 transition-all duration-300 hover:scale-105"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                variant="outline"
+                className="border-border/60 text-sm hover:border-primary/30 transition-colors duration-200"
               >
                 {tech}
               </Badge>
@@ -155,29 +112,20 @@ const Skills = () => {
           </div>
         </div>
 
-        {/* Skills Summary */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 px-4">
-          <Card className="glass-effect border-primary/20 text-center hover:scale-105 hover:shadow-lg hover:shadow-primary/20 transition-all duration-500 group">
-            <CardContent className="p-4 sm:p-6">
-              <div className="text-2xl sm:text-3xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform duration-300">10+</div>
-              <div className="text-muted-foreground group-hover:text-primary transition-colors duration-300">Programming Languages</div>
-            </CardContent>
-          </Card>
-          
-          <Card className="glass-effect border-accent/20 text-center hover:scale-105 hover:shadow-lg hover:shadow-accent/20 transition-all duration-500 group">
-            <CardContent className="p-4 sm:p-6">
-              <div className="text-2xl sm:text-3xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform duration-300">15+</div>
-              <div className="text-sm sm:text-base text-muted-foreground group-hover:text-accent transition-colors duration-300">Frameworks & Tools</div>
-            </CardContent>
-          </Card>
-          
-          <Card className="glass-effect border-primary/20 text-center hover:scale-105 hover:shadow-lg hover:shadow-primary/20 transition-all duration-500 group">
-            <CardContent className="p-4 sm:p-6">
-              <div className="text-2xl sm:text-3xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform duration-300">5+</div>
-              <div className="text-muted-foreground group-hover:text-primary transition-colors duration-300">Completed Projects</div>
-            </CardContent>
-          </Card>
+        {/* Stats Row */}
+        <div className="mt-10 sm:mt-12 grid grid-cols-3 gap-4 sm:gap-6 border border-border/60 rounded-xl p-5 sm:p-6 bg-muted/20">
+          {[
+            { value: '10+', label: 'Languages & Frameworks' },
+            { value: '15+', label: 'Tools Used in Projects' },
+            { value: '2+', label: 'Years Building Things' }
+          ].map((stat, i) => (
+            <div key={i} className="text-center">
+              <div className="text-2xl sm:text-3xl font-bold text-primary">{stat.value}</div>
+              <div className="text-xs sm:text-sm text-muted-foreground mt-1">{stat.label}</div>
+            </div>
+          ))}
         </div>
+
       </div>
     </section>
   );
