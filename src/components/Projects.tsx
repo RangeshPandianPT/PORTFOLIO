@@ -7,206 +7,157 @@ import workspaceImage from '@/assets/workspace-setup.jpg';
 const Projects = () => {
   const projects = [
     {
-      title: 'EcoLife',
-      description: 'EcoLife is a smart sustainability platform designed to help individuals make healthier, cost-efficient, and eco-friendly food choices. Most consumers today make decisions based only on price and taste, without realizing the hidden environmental impact or nutritional quality of their meals. EcoLife solves these problems by combining AI-powered planning and product transparency into a single, easy-to-use app that helps with meal planning, grocery management, and reducing food waste.',
-      technologies: ['AI', 'Sustainability Tech', 'React', 'Python', 'Data Analysis', 'Mobile App', 'Environmental Tech'],
-      githubUrl: '#', // Add GitHub URL when available
-      liveUrl: '#', // Add live URL when available
-      type: 'AI/Sustainability',
+      title: 'Explainable Multi-Agent Ensemble for Liver Fibrosis Staging',
+      description: 'Diagnostic framework using Vision Transformers (ViT-B-16) and Deep CNNs (ResNet50, EfficientNet-V2) to automate liver fibrosis staging. Used CLAHE preprocessing, achieved 91.3% accuracy and Cohen\'s Kappa of 0.975. Grad-CAM XAI provides visual evidence for model decisions.',
+      technologies: ['Python', 'Vision Transformers', 'ResNet50', 'EfficientNet-V2', 'XAI', 'Grad-CAM', 'Deep Learning'],
+      githubUrl: 'https://github.com/RangeshPandianPT/Liver-fibrosis-staging.git',
+      type: 'Medical AI',
+      duration: 'Jan 2026 – Present',
       featured: true
+    },
+    {
+      title: 'Operating Systems Virtual Laboratory (OS VLab)',
+      description: 'Interactive OS simulation framework that models and visualizes low-level mechanisms: process scheduling, memory allocation, disk I/O, concurrency control, and deadlock detection. Simulation-driven analysis of system performance.',
+      technologies: ['System Simulation', 'Process Scheduling', 'Memory Management', 'Concurrency', 'OS Concepts'],
+      githubUrl: 'https://github.com/RangeshPandianPT/OS_Vlab.git',
+      liveUrl: 'https://os-vlab.netlify.app/',
+      type: 'Systems',
+      duration: 'Nov – Dec 2025',
+      featured: true
+    },
+    {
+      title: 'MediVerify — AI Medicine Authentication Platform',
+      description: 'AI-powered web application for pharmaceutical authentication using computer vision and lightweight inference pipelines. Implements counterfeit detection heuristics and real-time decision support in a production-grade environment.',
+      technologies: ['Python', 'Computer Vision', 'AI/ML', 'Web Development', 'Counterfeit Detection'],
+      githubUrl: 'https://github.com/RangeshPandianPT/MediVerify.git',
+      type: 'AI / Healthcare',
+      duration: 'Oct – Nov 2025',
+      featured: true
+    },
+    {
+      title: 'EcoLife',
+      description: 'Smart sustainability platform helping users make eco-friendly food choices. Combines AI-powered meal planning, grocery management, and product transparency to reduce food waste and environmental impact.',
+      technologies: ['React', 'Python', 'AI', 'Data Analysis', 'Sustainability Tech'],
+      githubUrl: 'https://github.com/RangeshPandianPT/Eco_Life.git',
+      type: 'AI / Sustainability',
+      featured: false
     },
     {
       title: 'HarvAI',
-      description: 'An intelligent agricultural assistant designed to empower small-scale farmers with AI-driven insights. From smart irrigation scheduling to pest prediction and crop yield forecasting, HarvAI harnesses the power of machine learning and real-time data to boost productivity, reduce resource usage, and support sustainable farming practices. With a user-friendly interface and local language support, HarvAI bridges the gap between traditional farming and modern agri-tech.',
-      technologies: ['AI', 'Machine Learning', 'Agriculture Tech', 'Python', 'Data Analysis', 'IoT', 'Real-time Data'],
-      githubUrl: '#', // Add GitHub URL when available
-      liveUrl: 'https://harv-ai.netlify.app/',
-      type: 'AI/Agriculture',
-      featured: true
-    },
-    {
-      title: 'Alpha AI',
-      description: 'A comprehensive web application that uses LSTM (Long Short-Term Memory) neural networks to predict stock price trends. Features real-time data analysis, interactive charts, and machine learning models for accurate financial forecasting.',
-      technologies: ['Python', 'LSTM', 'TensorFlow', 'Machine Learning', 'Data Analysis', 'Web Development'],
-      githubUrl: 'https://github.com/RangeshPandianPT/Stock-Price-Trend-Prediction-with-LSTM.git',
-      liveUrl: 'https://alpha-trendai.netlify.app/',
-      type: 'Machine Learning',
-      featured: true
+      description: 'Agricultural AI assistant for small-scale farmers — smart irrigation scheduling, pest prediction, and crop yield forecasting using machine learning and real-time data. Supports local language input.',
+      technologies: ['AI', 'Machine Learning', 'Python', 'IoT', 'Real-time Data'],
+      githubUrl: 'https://github.com/RangeshPandianPT/HarvAI.git',
+      type: 'AI / Agriculture',
+      featured: false
     },
     {
       title: 'Data Science Projects',
-      description: 'A collection of comprehensive data science projects showcasing various machine learning algorithms, data analysis techniques, and statistical modeling. Includes exploratory data analysis, predictive modeling, and data visualization projects.',
-      technologies: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'Matplotlib', 'Seaborn', 'Jupyter'],
+      description: 'Collection of data science projects covering machine learning algorithms, statistical modeling, exploratory data analysis, and predictive modeling across diverse domains.',
+      technologies: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'Matplotlib', 'Seaborn'],
       githubUrl: 'https://github.com/RangeshPandianPT/DATA-SCIENCE-PROJECT.git',
       type: 'Data Science',
-      featured: true
+      featured: false
     }
   ];
 
   return (
-    <section className="py-20 bg-muted/30 relative overflow-hidden" id="projects">
-      {/* Animated Background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
-        
-        {/* Floating elements */}
-        <div className="absolute top-20 left-20 w-2 h-2 bg-primary/30 rounded-full animate-bounce" style={{animationDelay: '1s'}} />
-        <div className="absolute top-60 right-40 w-3 h-3 bg-accent/30 rotate-45 animate-spin-slow" style={{animationDelay: '3s'}} />
-        <div className="absolute bottom-40 left-40 w-2 h-2 bg-primary/40 rounded-full animate-bounce" style={{animationDelay: '2s'}} />
-      </div>
-      
+    <section className="py-16 sm:py-20 bg-muted/20" id="projects">
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-12 sm:mb-16 animate-fade-in-up">
-          <Badge variant="outline" className="mb-4 glass-effect border-primary/30 hover:border-primary/50 transition-all duration-300 animate-pulse-glow text-xs sm:text-sm">
-            💻 Portfolio
-          </Badge>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 animate-fade-in-up px-4 break-words" style={{animationDelay: '0.2s'}}>
-            <span className="text-primary hover:scale-105 transition-transform duration-300 inline-block">Featured Projects</span>
-          </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up px-4" style={{animationDelay: '0.4s'}}>
-            Showcasing innovative solutions and technical expertise through featured projects and cutting-edge applications
+
+        {/* Section Header */}
+        <div className="mb-10 sm:mb-14">
+          <p className="text-sm font-medium text-primary uppercase tracking-widest mb-2">Portfolio</p>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-4">Featured Projects</h2>
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl">
+            Projects I've built — from AI diagnostics to web platforms. Each one started as a problem worth solving.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+        {/* Projects Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {projects.map((project, index) => (
-            <Card 
-              key={index} 
-              className="group glass-effect border-border/50 hover:border-primary/30 transition-all duration-500 hover:shadow-xl hover:shadow-primary/10 hover:scale-105 animate-fade-in-up relative overflow-hidden"
-              style={{animationDelay: `${index * 0.2}s`}}
+            <Card
+              key={index}
+              className="border-border/60 hover:border-primary/30 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md flex flex-col"
             >
-              {/* Background glow effect */}
-              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <CardHeader>
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex items-center gap-2">
-                    <Badge 
-                      variant="outline" 
-                      className="border-primary/30 text-primary bg-primary/10"
-                    >
-                      {project.type}
-                    </Badge>
-                    {project.featured && (
-                      <Badge 
-                        variant="outline" 
-                        className="border-white/30 text-white bg-white/10"
-                      >
-                        ⭐ Featured
-                      </Badge>
-                    )}
-                  </div>
+              <CardHeader className="pb-3">
+                <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
+                  <Badge variant="outline" className="text-xs border-primary/30 text-primary">
+                    {project.type}
+                  </Badge>
+                  {project.duration && (
+                    <span className="text-xs text-muted-foreground">{project.duration}</span>
+                  )}
                 </div>
-                <CardTitle className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
-                  {project.title}
-                </CardTitle>
-                <CardDescription className="text-muted-foreground leading-relaxed">
-                  {project.description}
-                </CardDescription>
+                <CardTitle className="text-base sm:text-lg leading-snug">{project.title}</CardTitle>
+                <CardDescription className="text-sm leading-relaxed">{project.description}</CardDescription>
               </CardHeader>
-              
-              <CardContent>
-                <div className="space-y-4">
-                  {/* Technologies */}
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech, techIndex) => (
-                      <Badge 
-                        key={techIndex} 
-                        variant="secondary" 
-                        className="text-xs bg-secondary/50 hover:bg-secondary/70 transition-colors"
-                      >
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
 
-                  {/* Action Buttons */}
-                  <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 pt-2">
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      className="w-full sm:flex-1 glass-effect border-primary/30 hover:bg-primary/10 hover:border-primary/50 transition-all duration-300"
-                      asChild
-                    >
+              <CardContent className="flex-1 flex flex-col justify-between gap-4">
+                {/* Tech Badges */}
+                <div className="flex flex-wrap gap-1.5">
+                  {project.technologies.map((tech, i) => (
+                    <Badge key={i} variant="secondary" className="text-xs">
+                      {tech}
+                    </Badge>
+                  ))}
+                </div>
+
+                {/* Buttons */}
+                <div className="flex gap-2 flex-wrap">
+                  {project.githubUrl && project.githubUrl !== '#' && (
+                    <Button variant="outline" size="sm" className="flex-1 min-w-[100px]" asChild>
                       <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                        <Github className="h-4 w-4 mr-2" />
-                        View Code
+                        <Github className="h-3.5 w-3.5 mr-1.5" />
+                        Code
                       </a>
                     </Button>
-                    {project.liveUrl && project.liveUrl !== '#' && (
-                      <Button 
-                        size="sm"
-                        className="w-full sm:flex-1 bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300"
-                        asChild
-                      >
-                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="h-4 w-4 mr-2" />
-                          Live Demo
-                        </a>
-                      </Button>
-                    )}
-                  </div>
+                  )}
+                  {project.liveUrl && project.liveUrl !== '#' && (
+                    <Button size="sm" className="flex-1 min-w-[100px] bg-primary hover:bg-primary/90 text-primary-foreground" asChild>
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="h-3.5 w-3.5 mr-1.5" />
+                        Live Demo
+                      </a>
+                    </Button>
+                  )}
                 </div>
               </CardContent>
             </Card>
           ))}
         </div>
 
-        {/* Workspace Showcase */}
-        <div className="mt-12 sm:mt-16 mb-8 sm:mb-12 px-4">
-          <div className="relative rounded-2xl overflow-hidden glass-effect border border-border/20 max-w-4xl mx-auto">
-            <img 
-              src={workspaceImage} 
-              alt="Modern developer workspace with iMac setup"
-              className="w-full h-48 sm:h-56 md:h-64 lg:h-80 object-cover hover:scale-105 transition-transform duration-700"
+        {/* Workspace Image */}
+        <div className="mt-12 sm:mt-16 rounded-xl overflow-hidden border border-border/40 shadow-sm max-w-4xl mx-auto">
+          <div className="relative">
+            <img
+              src={workspaceImage}
+              alt="Developer workspace"
+              className="w-full h-48 sm:h-56 md:h-64 object-cover"
             />
-            <div className="absolute inset-0 bg-primary/10" />
-            <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6">
-              <div className="glass-effect p-4 sm:p-6 rounded-xl border border-white/20">
-                <h3 className="text-base sm:text-lg lg:text-xl font-bold text-white mb-2">Professional Development Environment</h3>
-                <p className="text-white/90 text-xs sm:text-sm leading-relaxed">
-                  Equipped with modern tools and technologies to deliver high-quality, scalable solutions for complex challenges.
+            <div className="absolute inset-0 bg-black/40" />
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
+              <div className="bg-background/80 backdrop-blur-sm p-4 rounded-lg border border-white/10 max-w-lg">
+                <h3 className="font-semibold text-sm sm:text-base mb-1">Professional Development Environment</h3>
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  Modern tools, clean code, and a focus on shipping things that work.
                 </p>
-                <div className="flex gap-1.5 sm:gap-2 mt-3 sm:mt-4 flex-wrap">
-                  <Badge variant="outline" className="border-white/30 text-white bg-white/10">Modern Stack</Badge>
-                  <Badge variant="outline" className="border-white/30 text-white bg-white/10">Clean Code</Badge>
-                  <Badge variant="outline" className="border-white/30 text-white bg-white/10">Best Practices</Badge>
-                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Call to Action */}
-        <div className="text-center px-4">
-          <Card className="glass-effect border-primary/20 bg-primary/5 max-w-2xl mx-auto">
-            <CardContent className="p-6 sm:p-8">
-              <h3 className="text-xl sm:text-2xl font-bold mb-4 break-words">Interested in collaboration?</h3>
-              <p className="text-sm sm:text-base text-muted-foreground mb-6">
-                I'm always open to discussing new projects, innovative ideas, and opportunities to create something amazing together.
-              </p>
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center">
-                <Button 
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300 glow-effect"
-                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                >
-                  <ExternalLink className="h-4 w-4 mr-2" />
-                  Get In Touch
-                </Button>
-                <Button 
-                  variant="outline"
-                  className="glass-effect border-primary/30 hover:bg-primary/10"
-                  asChild
-                >
-                  <a href="https://github.com/RangeshPandianPT" target="_blank" rel="noopener noreferrer">
-                    <Github className="h-4 w-4 mr-2" />
-                    View All Projects
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+        {/* Footer CTA */}
+        <div className="mt-8 sm:mt-10 text-center">
+          <p className="text-muted-foreground text-sm mb-4">Want to see more?</p>
+          <Button variant="outline" asChild>
+            <a href="https://github.com/RangeshPandianPT" target="_blank" rel="noopener noreferrer">
+              <Github className="h-4 w-4 mr-2" />
+              View All on GitHub
+            </a>
+          </Button>
         </div>
+
       </div>
     </section>
   );
