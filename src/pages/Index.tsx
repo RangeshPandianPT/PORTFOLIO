@@ -24,6 +24,7 @@ const Index = () => {
         <Experience />
         <Projects />
         <ProjectCaseStudies />
+
         <Skills />
         <Education />
         <Contact />
