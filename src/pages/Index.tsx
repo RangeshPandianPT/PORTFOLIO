@@ -22,8 +22,9 @@ const Index = () => {
         <About />
         <TechStack />
         <Experience />
-        <ProjectCaseStudies />
         <Projects />
+        <ProjectCaseStudies />
+
         <Skills />
         <Education />
         <Contact />
