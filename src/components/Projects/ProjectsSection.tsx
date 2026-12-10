@@ -48,7 +48,7 @@ export const ProjectsSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative flex flex-col justify-between rounded-md border border-outline bg-[#080808]/90 p-6 transition-all duration-300 hover:border-accent/45"
+                className="group relative flex flex-col justify-between rounded-md border border-outline bg-charcoal/90 p-6 shadow-sm transition-all duration-300 hover:border-accent/45"
               >
                 {/* Top technical preview bar */}
                 <div>

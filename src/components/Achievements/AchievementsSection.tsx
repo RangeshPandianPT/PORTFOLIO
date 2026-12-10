@@ -40,7 +40,7 @@ export const AchievementsSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.55 }}
-            className="relative rounded-md border border-outline-2 bg-[#080808]/95 p-6 sm:p-8 lg:col-span-5"
+            className="relative rounded-md border border-outline-2 bg-charcoal/90 p-6 shadow-sm sm:p-8 lg:col-span-5"
           >
             <span className="absolute left-0 top-0 h-3.5 w-3.5 border-l border-t border-accent/40" aria-hidden="true" />
             <span className="absolute bottom-0 right-0 h-3.5 w-3.5 border-b border-r border-accent/40" aria-hidden="true" />

@@ -14,13 +14,12 @@ export const NavDock: React.FC = () => {
     toggleAudio,
     perfTier,
     reducedMotion,
+    themeMode,
   } = useSystemConfig();
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
-
   const currentNav = NAV_ITEMS.find((n) => n.id === activeSection) || NAV_ITEMS[0];
 
-  // Animated sine-wave canvas next to the nav dock
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -37,11 +36,11 @@ export const NavDock: React.FC = () => {
 
       const accent =
         getComputedStyle(document.documentElement).getPropertyValue("--color-accent").trim() ||
-        "#fdffff";
+        (themeMode === "light" ? "#111418" : "#fdffff");
 
       ctx.strokeStyle = accent;
-      ctx.lineWidth = 1.4;
-      ctx.globalAlpha = audioEnabled ? 0.9 : 0.4;
+      ctx.lineWidth = 1.5;
+      ctx.globalAlpha = audioEnabled ? 0.92 : 0.45;
       ctx.beginPath();
 
       const amp = audioEnabled ? 11 : 3;
@@ -64,7 +63,7 @@ export const NavDock: React.FC = () => {
 
     draw();
     return () => cancelAnimationFrame(rafId);
-  }, [audioEnabled, perfTier, reducedMotion]);
+  }, [audioEnabled, perfTier, reducedMotion, themeMode]);
 
   return (
     <>
@@ -76,7 +75,7 @@ export const NavDock: React.FC = () => {
         aria-label={audioEnabled ? "Mute ambient audio" : "Play ambient audio"}
         aria-pressed={audioEnabled}
         title={audioEnabled ? "Audio Engine: ON (Click to Mute)" : "Audio Engine: OFF (Click to Play)"}
-        className="fixed bottom-8 right-[21rem] z-[70] hidden items-center gap-2 rounded border border-outline-2/70 bg-charcoal/80 px-2.5 py-1 backdrop-blur-md transition-colors hover:border-accent/50 lg:flex"
+        className="fixed bottom-8 right-[21rem] z-[70] hidden items-center gap-2 rounded-md border border-outline-2 bg-charcoal/90 px-2.5 py-1 shadow-sm backdrop-blur-md transition-colors hover:border-accent/50 lg:flex"
       >
         <canvas ref={canvasRef} width={56} height={28} aria-hidden="true" />
         <span className="font-mono text-micro uppercase tracking-[0.2em] text-muted">
@@ -91,7 +90,7 @@ export const NavDock: React.FC = () => {
       >
         {/* Expandable directory panel */}
         <div
-          className={`mb-2 overflow-hidden rounded-lg border border-outline-2 bg-[#0a0a0a]/95 backdrop-blur-xl transition-all duration-300 ${
+          className={`mb-2 overflow-hidden rounded-lg border border-outline-2 bg-charcoal/95 shadow-xl backdrop-blur-xl transition-all duration-300 ${
             navOpen
               ? "pointer-events-auto max-h-[75vh] translate-y-0 opacity-100"
               : "pointer-events-none max-h-0 translate-y-3 opacity-0 border-transparent"
@@ -105,7 +104,7 @@ export const NavDock: React.FC = () => {
                   Navigation
                 </p>
               </div>
-              <span className="rounded border border-outline-2 bg-accent/5 px-2 py-1 font-mono text-micro tracking-widest text-muted">
+              <span className="rounded border border-outline-2 bg-surface px-2 py-1 font-mono text-micro tracking-widest text-muted">
                 DIR
               </span>
             </div>
@@ -161,7 +160,7 @@ export const NavDock: React.FC = () => {
               type="button"
               onClick={() => scrollToSection("projects")}
               data-cursor="hover"
-              className="mb-3 flex w-full items-center justify-between rounded border border-outline-2 bg-accent/5 px-3 py-2 font-mono text-micro uppercase tracking-[0.22em] text-accent transition-colors hover:border-accent"
+              className="mb-3 flex w-full items-center justify-between rounded border border-outline-2 bg-surface px-3 py-2 font-mono text-micro uppercase tracking-[0.22em] text-accent transition-colors hover:border-accent"
             >
               <span>
                 <ScrambleText text="AI & Systems Lab" />
@@ -182,7 +181,7 @@ export const NavDock: React.FC = () => {
                       className={`flex w-full items-center justify-between rounded px-2.5 py-1.5 text-left font-mono text-xs transition-colors ${
                         isCurrent
                           ? "bg-accent text-void font-semibold"
-                          : "text-muted hover:bg-accent/10 hover:text-accent"
+                          : "text-muted hover:bg-surface hover:text-accent"
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
@@ -207,7 +206,7 @@ export const NavDock: React.FC = () => {
           aria-expanded={navOpen}
           aria-label="Toggle navigation directory"
           data-cursor="hover"
-          className="flex w-full items-center justify-between rounded-lg border border-outline-2 bg-[#0a0a0a]/95 px-4 py-3 backdrop-blur-xl transition-colors hover:border-accent/60"
+          className="flex w-full items-center justify-between rounded-lg border border-outline-2 bg-charcoal/95 px-4 py-3 shadow-lg backdrop-blur-xl transition-colors hover:border-accent/60"
         >
           <span className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-accent">
             <span className="text-muted">[{currentNav.index}]</span>

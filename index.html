@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="dark" data-perf="high" data-theme="minimal">
+<html lang="en" data-perf="high" data-theme="minimal" data-mode="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#060606" />
+    <meta name="theme-color" content="#f6f7f9" />
     <title>Rangesh Pandian P. T. | Full Stack Developer &amp; AI/ML Researcher</title>
     <meta
       name="description"
@@ -40,15 +40,18 @@
     <script>
       (function () {
         try {
-          var MAP = {
-            white: "rgb(253 255 255)",
-            cyan: "rgb(61 214 245)",
-            emerald: "rgb(52 211 153)",
-            amber: "rgb(255 176 32)",
-            rose: "rgb(251 113 133)",
-            violet: "rgb(167 139 250)",
-          };
-          var LIGHT = {
+          var mode = localStorage.getItem("rp:mode");
+          if (mode !== "dark" && mode !== "light") mode = "light";
+          document.documentElement.dataset.mode = mode;
+          if (mode === "dark") {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", mode === "dark" ? "#060606" : "#f6f7f9");
+
+          var DARK_LIGHT = {
             white: "rgb(253 255 255)",
             cyan: "rgb(157 234 249)",
             emerald: "rgb(152 232 203)",
@@ -56,10 +59,18 @@
             rose: "rgb(252 183 193)",
             violet: "rgb(210 196 252)",
           };
-          var id = localStorage.getItem("rp:brand");
-          if (id && MAP[id]) {
-            document.documentElement.style.setProperty("--brand", MAP[id]);
-            document.documentElement.style.setProperty("--brand-light", LIGHT[id]);
+          var LIGHT_INK = {
+            white: "rgb(17 20 24)",
+            cyan: "rgb(14 116 144)",
+            emerald: "rgb(4 120 87)",
+            amber: "rgb(180 83 9)",
+            rose: "rgb(190 18 60)",
+            violet: "rgb(109 40 217)",
+          };
+          var id = localStorage.getItem("rp:brand") || "white";
+          if (DARK_LIGHT[id]) {
+            document.documentElement.style.setProperty("--brand-light", DARK_LIGHT[id]);
+            document.documentElement.style.setProperty("--brand-ink", LIGHT_INK[id]);
             document.documentElement.dataset.brand = id;
           }
           var perf = localStorage.getItem("rp:perf");

@@ -184,7 +184,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Right: Validated Contact Form */}
-          <div className="rounded-md border border-outline-2 bg-[#080808]/95 p-6 sm:p-8 lg:col-span-7">
+          <div className="rounded-md border border-outline-2 bg-charcoal/90 p-6 shadow-sm sm:p-8 lg:col-span-7">
             <div className="mb-6 flex items-center justify-between border-b border-outline pb-4 font-mono text-micro uppercase tracking-[0.22em]">
               <span className="text-accent">Transmission_Form</span>
               <span className="text-dim">
@@ -280,8 +280,8 @@ export const ContactSection: React.FC = () => {
                   role="status"
                   className={`flex flex-col gap-2 rounded border p-3.5 font-body text-xs ${
                     status === "sent"
-                      ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                      : "border-amber-500/40 bg-amber-500/10 text-amber-200"
+                      ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                      : "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200"
                   }`}
                 >
                   <div className="flex items-start gap-2">

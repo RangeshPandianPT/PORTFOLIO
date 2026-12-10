@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { NAV_ITEMS } from "@/data/profile";
 
+export type ThemeMode = "light" | "dark";
 export type BrandId = "white" | "cyan" | "emerald" | "amber" | "rose" | "violet";
 export type PerfTier = "high" | "medium" | "saver";
 
@@ -9,19 +10,24 @@ export interface BrandSwatch {
   label: string;
   brand: string;
   light: string;
-  hex: string;
+  ink: string;
+  hexDark: string;
+  hexLight: string;
 }
 
 export const BRAND_SWATCHES: BrandSwatch[] = [
-  { id: "white", label: "Minimal White", brand: "rgb(253 255 255)", light: "rgb(253 255 255)", hex: "#fdffff" },
-  { id: "cyan", label: "Cyber Cyan", brand: "rgb(61 214 245)", light: "rgb(157 234 249)", hex: "#3dd6f5" },
-  { id: "emerald", label: "Matrix Emerald", brand: "rgb(52 211 153)", light: "rgb(152 232 203)", hex: "#34d399" },
-  { id: "amber", label: "Terminal Amber", brand: "rgb(255 176 32)", light: "rgb(254 214 142)", hex: "#ffb020" },
-  { id: "rose", label: "Signal Rose", brand: "rgb(251 113 133)", light: "rgb(252 183 193)", hex: "#fb7185" },
-  { id: "violet", label: "Neural Violet", brand: "rgb(167 139 250)", light: "rgb(210 196 252)", hex: "#a78bfa" },
+  { id: "white", label: "Minimal Monochrome", brand: "rgb(253 255 255)", light: "rgb(253 255 255)", ink: "rgb(17 20 24)", hexDark: "#fdffff", hexLight: "#111418" },
+  { id: "cyan", label: "Cyber Cyan", brand: "rgb(61 214 245)", light: "rgb(157 234 249)", ink: "rgb(14 116 144)", hexDark: "#3dd6f5", hexLight: "#0e7490" },
+  { id: "emerald", label: "Matrix Emerald", brand: "rgb(52 211 153)", light: "rgb(152 232 203)", ink: "rgb(4 120 87)", hexDark: "#34d399", hexLight: "#047857" },
+  { id: "amber", label: "Terminal Amber", brand: "rgb(255 176 32)", light: "rgb(254 214 142)", ink: "rgb(180 83 9)", hexDark: "#ffb020", hexLight: "#b45309" },
+  { id: "rose", label: "Signal Rose", brand: "rgb(251 113 133)", light: "rgb(252 183 193)", ink: "rgb(190 18 60)", hexDark: "#fb7185", hexLight: "#be123c" },
+  { id: "violet", label: "Neural Violet", brand: "rgb(167 139 250)", light: "rgb(210 196 252)", ink: "rgb(109 40 217)", hexDark: "#a78bfa", hexLight: "#6d28d9" },
 ];
 
 interface SystemConfigContextValue {
+  themeMode: ThemeMode;
+  setThemeMode: (mode: ThemeMode) => void;
+  toggleThemeMode: () => void;
   brand: BrandId;
   setBrand: (b: BrandId) => void;
   perfTier: PerfTier;
@@ -44,12 +50,22 @@ interface SystemConfigContextValue {
 const SystemConfigContext = createContext<SystemConfigContextValue | null>(null);
 
 export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [themeMode, setThemeModeState] = useState<ThemeMode>(() => {
+    try {
+      const saved = localStorage.getItem("rp:mode");
+      if (saved === "dark" || saved === "light") return saved;
+    } catch {
+      // ignore
+    }
+    return "light";
+  });
+
   const [brand, setBrandState] = useState<BrandId>(() => {
     try {
       const saved = localStorage.getItem("rp:brand") as BrandId | null;
       if (saved && BRAND_SWATCHES.some((s) => s.id === saved)) return saved;
     } catch {
-      // ignore storage errors
+      // ignore
     }
     return "white";
   });
@@ -84,10 +100,39 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
     return () => mq.removeEventListener("change", handler);
   }, []);
 
+  const applyThemeMode = useCallback((mode: ThemeMode) => {
+    document.documentElement.dataset.mode = mode;
+    if (mode === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", mode === "dark" ? "#060606" : "#f6f7f9");
+    try {
+      localStorage.setItem("rp:mode", mode);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const setThemeMode = useCallback(
+    (mode: ThemeMode) => {
+      setThemeModeState(mode);
+      applyThemeMode(mode);
+    },
+    [applyThemeMode]
+  );
+
+  const toggleThemeMode = useCallback(() => {
+    setThemeMode(themeMode === "light" ? "dark" : "light");
+  }, [themeMode, setThemeMode]);
+
   const applyBrand = useCallback((b: BrandId) => {
     const swatch = BRAND_SWATCHES.find((s) => s.id === b) || BRAND_SWATCHES[0];
     document.documentElement.style.setProperty("--brand", swatch.brand);
     document.documentElement.style.setProperty("--brand-light", swatch.light);
+    document.documentElement.style.setProperty("--brand-ink", swatch.ink);
     document.documentElement.dataset.brand = b;
     try {
       localStorage.setItem("rp:brand", b);
@@ -115,9 +160,10 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
   }, []);
 
   useEffect(() => {
+    applyThemeMode(themeMode);
     applyBrand(brand);
     document.documentElement.dataset.perf = perfTier;
-  }, [brand, perfTier, applyBrand]);
+  }, [themeMode, brand, perfTier, applyThemeMode, applyBrand]);
 
   const stopAmbientAudio = useCallback(() => {
     const ctx = audioCtxRef.current;
@@ -140,7 +186,9 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
   const startAmbientAudio = useCallback(() => {
     try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return;
 
       if (!audioCtxRef.current) {
@@ -156,7 +204,6 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
         filter.connect(master);
         master.connect(ctx.destination);
 
-        // Warm ambient lo-fi chord frequencies (C2, G2, Eb3, Bb3)
         const freqs = [65.41, 98.0, 155.56, 233.08];
         const oscs: OscillatorNode[] = freqs.map((f, idx) => {
           const osc = ctx.createOscillator();
@@ -237,7 +284,6 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
     }
   }, [entered]);
 
-  // Scroll progress & active section tracking
   useEffect(() => {
     const onScroll = () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -281,6 +327,9 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
   return (
     <SystemConfigContext.Provider
       value={{
+        themeMode,
+        setThemeMode,
+        toggleThemeMode,
         brand,
         setBrand,
         perfTier,

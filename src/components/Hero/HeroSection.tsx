@@ -60,7 +60,7 @@ export const HeroSection: React.FC = () => {
     >
       {/* Translucent left glass panel (Axevia signature) */}
       <div
-        className="pointer-events-none absolute inset-4 z-[2] hidden rounded-md border border-accent/[0.07] bg-[#0e0e0e]/50 backdrop-blur-[2px] lg:inset-8 lg:block lg:w-[calc(52%-2rem)]"
+        className="pointer-events-none absolute inset-4 z-[2] hidden rounded-md border border-outline bg-charcoal/55 shadow-sm backdrop-blur-[2px] lg:inset-8 lg:block lg:w-[calc(52%-2rem)]"
         aria-hidden="true"
       >
         <span className="home-panel-rule" />
@@ -175,16 +175,16 @@ export const HeroSection: React.FC = () => {
                 aria-hidden="true"
               />
               {/* HUD overlay labels */}
-              <div className="absolute left-3 top-3 flex items-center gap-2 rounded border border-accent/20 bg-black/70 px-2.5 py-1 font-mono text-micro uppercase tracking-[0.2em] text-accent backdrop-blur-sm">
+              <div className="absolute left-3 top-3 flex items-center gap-2 rounded border border-outline-2 bg-charcoal/85 px-2.5 py-1 font-mono text-micro uppercase tracking-[0.2em] text-accent backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-slow" />
                 <span>SUBJECT_ID // RP_01</span>
               </div>
               <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between font-mono text-micro uppercase tracking-[0.2em]">
                 <div>
-                  <div className="text-accent font-semibold">{PROFILE.name}</div>
-                  <div className="text-muted">SRMIST · Kattankulathur</div>
+                  <div className="font-semibold text-white">{PROFILE.name}</div>
+                  <div className="text-white/75">SRMIST · Kattankulathur</div>
                 </div>
-                <span className="text-dim">VERIFIED</span>
+                <span className="text-white/70">VERIFIED</span>
               </div>
             </div>
           </div>
@@ -192,7 +192,7 @@ export const HeroSection: React.FC = () => {
           {/* Developer Statistics HUD */}
           <aside
             aria-label="Developer Statistics"
-            className="relative border border-outline bg-[#080808]/90 p-4 font-mono uppercase backdrop-blur-md"
+            className="relative rounded-md border border-outline bg-charcoal/90 p-4 font-mono uppercase shadow-sm backdrop-blur-md"
           >
             {/* Corner brackets */}
             <span className="absolute left-0 top-0 h-4 w-4 border-l border-t border-accent/40" aria-hidden="true" />

@@ -41,7 +41,7 @@ export const ResearchSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="relative flex flex-col justify-between rounded-md border border-outline-2 bg-[#080808]/90 p-6 sm:p-8"
+              className="relative flex flex-col justify-between rounded-md border border-outline-2 bg-charcoal/90 p-6 shadow-sm sm:p-8"
             >
               {/* Corner accents */}
               <span className="absolute left-0 top-0 h-3 w-3 border-l border-t border-accent/40" aria-hidden="true" />

@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { Settings, X } from "lucide-react";
+import { Moon, Settings, Sun, X } from "lucide-react";
 import { BRAND_SWATCHES, PerfTier, useSystemConfig } from "@/hooks/useSystemConfig";
 
 export const SystemPanel: React.FC = () => {
   const {
+    themeMode,
+    setThemeMode,
     brand,
     setBrand,
     perfTier,
@@ -46,7 +48,7 @@ export const SystemPanel: React.FC = () => {
       {settingsOpen && (
         <div
           onClick={() => setSettingsOpen(false)}
-          className="fixed inset-0 z-[90] bg-black/60 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[90] bg-black/40 backdrop-blur-[2px]"
           aria-hidden="true"
         />
       )}
@@ -58,7 +60,7 @@ export const SystemPanel: React.FC = () => {
         data-cursor="hover"
         aria-label="Open system configuration panel"
         aria-expanded={settingsOpen}
-        className="fixed right-0 top-1/2 z-[94] hidden -translate-y-1/2 items-center justify-center rounded-l-md border border-r-0 border-outline-2 bg-charcoal/95 p-2.5 text-muted backdrop-blur-md transition-colors hover:border-accent/50 hover:text-accent lg:flex"
+        className="fixed right-0 top-1/2 z-[94] hidden -translate-y-1/2 items-center justify-center rounded-l-md border border-r-0 border-outline-2 bg-charcoal/95 p-2.5 text-muted shadow-sm backdrop-blur-md transition-colors hover:border-accent/50 hover:text-accent lg:flex"
       >
         <Settings className={`h-4 w-4 transition-transform duration-500 ${settingsOpen ? "rotate-90 text-accent" : ""}`} />
       </button>
@@ -68,7 +70,7 @@ export const SystemPanel: React.FC = () => {
         role="dialog"
         aria-label="System Configuration"
         aria-hidden={!settingsOpen}
-        className={`fixed z-[95] overflow-y-auto border border-outline-2 bg-[#0a0a0a]/95 p-5 backdrop-blur-xl transition-all duration-300 ${
+        className={`fixed z-[95] overflow-y-auto border border-outline-2 bg-charcoal/95 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 ${
           settingsOpen
             ? "pointer-events-auto visible opacity-100"
             : "pointer-events-none invisible opacity-0"
@@ -85,7 +87,7 @@ export const SystemPanel: React.FC = () => {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="flex h-8 items-center justify-center rounded border border-outline-2 bg-accent/5 px-2.5 font-mono text-micro tracking-widest text-muted">
+            <span className="flex h-8 items-center justify-center rounded border border-outline-2 bg-surface px-2.5 font-mono text-micro tracking-widest text-muted">
               SET
             </span>
             <button
@@ -105,11 +107,42 @@ export const SystemPanel: React.FC = () => {
             <span className="text-accent">
               <span className="mr-2 text-dim">[01]</span>Core Theme
             </span>
-            <span className="text-dim">DARK · V_1.0</span>
+            <span className="text-dim">{themeMode.toUpperCase()} · V_2.0</span>
           </div>
-          <p className="mb-3 font-body text-xs text-muted">
-            Dark mode workspace with selectable accent signal.
-          </p>
+
+          <div className="mb-3 grid grid-cols-2 gap-1.5 rounded border border-outline-2 bg-surface p-1" role="radiogroup" aria-label="Appearance mode">
+            <button
+              type="button"
+              role="radio"
+              aria-checked={themeMode === "light"}
+              onClick={() => setThemeMode("light")}
+              data-cursor="hover"
+              className={`flex items-center justify-center gap-1.5 rounded py-1.5 font-mono text-micro uppercase tracking-widest transition-colors ${
+                themeMode === "light"
+                  ? "bg-accent text-void font-semibold"
+                  : "text-muted hover:text-accent"
+              }`}
+            >
+              <Sun className="h-3 w-3" />
+              <span>Light</span>
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={themeMode === "dark"}
+              onClick={() => setThemeMode("dark")}
+              data-cursor="hover"
+              className={`flex items-center justify-center gap-1.5 rounded py-1.5 font-mono text-micro uppercase tracking-widest transition-colors ${
+                themeMode === "dark"
+                  ? "bg-accent text-void font-semibold"
+                  : "text-muted hover:text-accent"
+              }`}
+            >
+              <Moon className="h-3 w-3" />
+              <span>Dark</span>
+            </button>
+          </div>
+
           <div className="grid grid-cols-6 gap-2" role="radiogroup" aria-label="Accent color">
             {BRAND_SWATCHES.map((swatch) => {
               const active = brand === swatch.id;
@@ -125,13 +158,13 @@ export const SystemPanel: React.FC = () => {
                   data-cursor="hover"
                   className={`flex h-9 items-center justify-center rounded border transition-all ${
                     active
-                      ? "border-accent bg-accent/10 scale-105"
+                      ? "border-accent bg-surface scale-105"
                       : "border-outline-2 bg-void/50 hover:border-accent/40"
                   }`}
                 >
                   <span
                     className="h-3.5 w-3.5 rounded-full"
-                    style={{ backgroundColor: swatch.hex }}
+                    style={{ backgroundColor: themeMode === "light" ? swatch.hexLight : swatch.hexDark }}
                   />
                 </button>
               );
@@ -159,7 +192,7 @@ export const SystemPanel: React.FC = () => {
               data-cursor="hover"
               className={`flex w-full items-center justify-between rounded border px-3 py-2.5 text-left transition-colors ${
                 !audioEnabled
-                  ? "border-accent/60 bg-accent/10 text-accent"
+                  ? "border-accent/60 bg-surface text-accent"
                   : "border-outline-2 bg-void/40 text-muted hover:border-outline-2/80 hover:text-accent"
               }`}
             >
@@ -180,7 +213,7 @@ export const SystemPanel: React.FC = () => {
               data-cursor="hover"
               className={`flex w-full items-center justify-between rounded border px-3 py-2.5 text-left transition-colors ${
                 audioEnabled
-                  ? "border-accent/60 bg-accent/10 text-accent"
+                  ? "border-accent/60 bg-surface text-accent"
                   : "border-outline-2 bg-void/40 text-muted hover:border-outline-2/80 hover:text-accent"
               }`}
             >
@@ -217,7 +250,7 @@ export const SystemPanel: React.FC = () => {
             </span>
             <span className="text-dim">SYS</span>
           </div>
-          <div className="grid grid-cols-3 gap-1.5 rounded border border-outline-2 bg-void/60 p-1" role="radiogroup" aria-label="Performance Tier">
+          <div className="grid grid-cols-3 gap-1.5 rounded border border-outline-2 bg-surface p-1" role="radiogroup" aria-label="Performance Tier">
             {(["high", "medium", "saver"] as PerfTier[]).map((tier) => {
               const active = perfTier === tier;
               return (
