@@ -85,7 +85,7 @@ export const HeroSection: React.FC = () => {
           initial={reducedMotion ? false : { opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-20 lg:col-span-7"
+          className="relative z-20 lg:col-span-7 lg:pb-14"
         >
           {/* Availability pill */}
           <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-outline-2 bg-charcoal/85 px-3.5 py-1.5 font-mono text-micro uppercase tracking-[0.25em] text-muted shadow-sm backdrop-blur-md">
