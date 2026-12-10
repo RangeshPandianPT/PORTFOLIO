@@ -1,0 +1,52 @@
+export const PROFILE = {
+  name: "Rangesh Pandian P. T.",
+  shortName: "Rangesh Pandian",
+  handle: "RANGESH.DEV",
+  year: "2026",
+  title: "Full Stack Developer | AI/ML Researcher",
+  headlineTop: "Building Intelligent Systems.",
+  headlineBottom: "Designing Digital Experiences.",
+  heroIntro:
+    "I'm Rangesh Pandian, a Full Stack Developer and AI/ML Researcher exploring the intersection of intelligent systems, computer vision, and modern web technologies.",
+  aboutIntro:
+    "I am a Computer Science and Engineering student at SRM Institute of Science and Technology, passionate about building intelligent applications, developing modern web experiences, and exploring practical applications of Artificial Intelligence and Machine Learning.",
+  heroTags: ["AI / ML", "FULL STACK", "COMPUTER VISION", "AGENTIC AI"],
+  email: import.meta.env.VITE_CONTACT_EMAIL || "rangeshpandian@gmail.com",
+  location: "Chennai, IN",
+  github: "https://github.com/RangeshPandianPT",
+  linkedin: "https://www.linkedin.com/in/rangeshpandian-pt-428b04325/",
+  legacyPortfolio: "https://rangesh-portfolio.netlify.app/",
+  interests: [
+    "Artificial Intelligence and Machine Learning",
+    "Full Stack Web Development",
+    "Deep Learning and Computer Vision",
+    "Medical Imaging and Healthcare AI",
+    "Agentic AI and AI Security",
+    "GPU Accelerated Computing",
+  ],
+  stats: {
+    academicLevel: "3rd Year B.Tech CSE",
+    institution: "SRM Institute of Science and Technology",
+    researchDomain: "Artificial Intelligence",
+    developmentFocus: "Full Stack Development",
+    currentRole: "AI Research Intern",
+    researchInterest: "Computer Vision and Deep Learning",
+  },
+};
+
+export interface NavItem {
+  index: string;
+  id: string;
+  label: string;
+}
+
+export const NAV_ITEMS: NavItem[] = [
+  { index: "01", id: "home", label: "Home" },
+  { index: "02", id: "about", label: "About" },
+  { index: "03", id: "experience", label: "Experience" },
+  { index: "04", id: "research", label: "Research" },
+  { index: "05", id: "projects", label: "Projects" },
+  { index: "06", id: "skills", label: "Skills" },
+  { index: "07", id: "achievements", label: "Achievements" },
+  { index: "08", id: "contact", label: "Contact" },
+];
