@@ -30,6 +30,7 @@ const Projects = () => {
       description: 'AI-powered web application for pharmaceutical authentication using computer vision and lightweight inference pipelines. Implements counterfeit detection heuristics and real-time decision support in a production-grade environment.',
       technologies: ['Python', 'Computer Vision', 'AI/ML', 'Web Development', 'Counterfeit Detection'],
       githubUrl: 'https://github.com/RangeshPandianPT/MediVerify.git',
+      liveUrl: 'https://6948f640051fe687b49d8ba2--medi-verify.netlify.app/',
       type: 'AI / Healthcare',
       duration: 'Oct – Nov 2025',
       featured: true
