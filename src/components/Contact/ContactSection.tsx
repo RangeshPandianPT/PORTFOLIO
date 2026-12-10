@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
-import { AlertCircle, ArrowUpRight, CheckCircle2, Github, Globe, Linkedin, Mail, Send } from "lucide-react";
+import { AlertCircle, ArrowUpRight, CheckCircle2, Github, Linkedin, Mail, Send } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { useSystemConfig } from "@/hooks/useSystemConfig";
 
@@ -163,20 +163,6 @@ export const ContactSection: React.FC = () => {
                 <span className="flex items-center gap-3">
                   <Github className="h-4 w-4 text-muted" />
                   <span className="font-mono text-xs text-accent">GitHub · RangeshPandianPT</span>
-                </span>
-                <ArrowUpRight className="h-4 w-4 text-dim" />
-              </a>
-
-              <a
-                href={PROFILE.legacyPortfolio}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="hover"
-                className="flex items-center justify-between rounded border border-outline bg-charcoal/60 px-4 py-3 transition-colors hover:border-accent/50"
-              >
-                <span className="flex items-center gap-3">
-                  <Globe className="h-4 w-4 text-muted" />
-                  <span className="font-mono text-xs text-accent">Previous Portfolio Archive</span>
                 </span>
                 <ArrowUpRight className="h-4 w-4 text-dim" />
               </a>

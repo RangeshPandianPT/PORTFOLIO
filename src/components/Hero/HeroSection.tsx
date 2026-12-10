@@ -88,14 +88,14 @@ export const HeroSection: React.FC = () => {
           className="relative z-20 lg:col-span-7 lg:pb-14"
         >
           {/* Availability pill */}
-          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-outline-2 bg-charcoal/85 px-3.5 py-1.5 font-mono text-micro uppercase tracking-[0.25em] text-muted shadow-sm backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-slow" />
-            <span>{PROFILE.title}</span>
+          <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-outline-2 bg-charcoal/85 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted shadow-sm backdrop-blur-md sm:mb-5 sm:gap-2.5 sm:px-3.5 sm:text-micro sm:tracking-[0.25em]">
+            <span className="h-1.5 w-1.5 flex-none rounded-full bg-accent animate-pulse-slow" />
+            <span className="truncate">{PROFILE.title}</span>
           </div>
 
           <h1
             id="home-title"
-            className="font-display-ax text-[clamp(3rem,6.5vw,6.8rem)] leading-[0.83] tracking-tight"
+            className="font-display-ax text-[clamp(2.45rem,6.5vw,6.8rem)] leading-[0.85] tracking-tight"
           >
             <span className="block font-bold text-accent">
               {PROFILE.headlineTop}
@@ -106,10 +106,10 @@ export const HeroSection: React.FC = () => {
           </h1>
 
           {/* Technical tags between hairline rules */}
-          <div className="mt-6 flex max-w-xl items-center gap-3 overflow-x-auto whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
-            <span className="h-px w-8 flex-none bg-outline-2" aria-hidden="true" />
+          <div className="mt-5 flex max-w-xl flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted sm:mt-6 sm:flex-nowrap sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
+            <span className="hidden h-px w-8 flex-none bg-outline-2 sm:inline-block" aria-hidden="true" />
             <span>[ {PROFILE.heroTags.join(" · ")} ]</span>
-            <span className="h-px flex-1 bg-outline" aria-hidden="true" />
+            <span className="hidden h-px flex-1 bg-outline sm:inline-block" aria-hidden="true" />
           </div>
 
           {/* Supporting intro */}
@@ -175,7 +175,7 @@ export const HeroSection: React.FC = () => {
               src={standingImg}
               alt="Rangesh Pandian P. T. — Full Stack Developer and AI/ML Researcher"
               draggable={false}
-              className="h-[440px] w-auto max-w-none select-none object-contain object-bottom contrast-[1.04] grayscale-[14%] transition-all duration-700 hover:grayscale-0 sm:h-[520px] lg:h-[600px] xl:h-[660px]"
+              className="h-auto w-full max-w-[330px] select-none object-contain object-bottom contrast-[1.04] grayscale-[14%] transition-all duration-700 hover:grayscale-0 sm:h-[520px] sm:w-auto sm:max-w-none lg:h-[600px] xl:h-[660px]"
             />
           </div>
         </motion.div>

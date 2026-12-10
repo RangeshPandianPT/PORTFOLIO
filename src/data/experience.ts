@@ -62,24 +62,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     ],
   },
   {
-    id: "future-interns",
-    index: "03",
-    role: "Full Stack Developer Intern",
-    organization: "Future Interns",
-    type: "Engineering Internship",
-    period: "Internship",
-    summary:
-      "Built responsive web applications spanning modern frontend interfaces and scalable backend service endpoints.",
-    highlights: [
-      "Full-stack application development with modular component architecture",
-      "Frontend UI implementation and state management",
-      "Backend API routing, validation, and database integration",
-    ],
-    technologies: ["React.js", "JavaScript", "Node.js", "HTML5", "CSS3", "Tailwind CSS"],
-  },
-  {
     id: "eduskills-aws",
-    index: "04",
+    index: "03",
     role: "AWS Cloud Architecture Virtual Internship",
     organization: "EduSkills",
     type: "Cloud Architecture",

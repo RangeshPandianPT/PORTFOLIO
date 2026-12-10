@@ -86,7 +86,7 @@ export const NavDock: React.FC = () => {
       {/* Bottom-right floating navigation dock */}
       <nav
         aria-label="Main navigation"
-        className="fixed bottom-5 right-5 z-[80] w-[calc(100vw-2.5rem)] max-w-[300px] sm:bottom-8 sm:right-10"
+        className="fixed bottom-4 right-4 z-[80] w-[calc(100vw-2rem)] max-w-[280px] sm:bottom-8 sm:right-10 sm:max-w-[300px]"
       >
         {/* Expandable directory panel */}
         <div
