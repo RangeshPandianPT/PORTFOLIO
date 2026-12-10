@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
-import profileImg from "@/assets/rangesh-profile.jpeg";
+import standingImg from "@/assets/rangesh-standing.png";
 import { PROFILE } from "@/data/profile";
 import { EXPERIENCE_ITEMS } from "@/data/experience";
 import { FEATURED_PROJECTS } from "@/data/projects";
@@ -33,16 +33,84 @@ const AnimatedCounter: React.FC<{ target: number }> = ({ target }) => {
 };
 
 export const HeroSection: React.FC = () => {
-  const { scrollToSection, perfTier, reducedMotion } = useSystemConfig();
+  const { scrollToSection, perfTier, reducedMotion, themeMode } = useSystemConfig();
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
+  const auraCanvasRef = useRef<HTMLCanvasElement>(null);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (perfTier === "saver" || reducedMotion) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
     const y = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
     setMouseOffset({ x, y });
   };
+
+  // Interactive neural particle aura behind the standing figure
+  useEffect(() => {
+    const canvas = auraCanvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    if (perfTier === "saver" || reducedMotion) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+
+    let rafId = 0;
+    const count = perfTier === "high" ? 36 : 18;
+    const particles = Array.from({ length: count }, (_, i) => ({
+      angle: (i / count) * Math.PI * 2,
+      radiusX: 90 + (i % 5) * 28,
+      radiusY: 140 + (i % 4) * 36,
+      speed: (i % 2 === 0 ? 1 : -1) * (0.002 + (i % 5) * 0.0008),
+      size: 1.2 + (i % 3) * 0.7,
+      alpha: 0.16 + (i % 4) * 0.1,
+    }));
+
+    const render = () => {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const accent =
+        getComputedStyle(document.documentElement).getPropertyValue("--color-accent").trim() ||
+        (themeMode === "light" ? "#111418" : "#fdffff");
+
+      const cx = w / 2 + mouseOffset.x * 0.5;
+      const cy = h / 2 + mouseOffset.y * 0.4;
+
+      // Subtle orbital rings behind the standing figure
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = 0.08;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 130, 210, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.globalAlpha = 0.05;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 175, 255, 0.15, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Floating particles
+      particles.forEach((p) => {
+        p.angle += p.speed;
+        const px = cx + Math.cos(p.angle) * p.radiusX;
+        const py = cy + Math.sin(p.angle) * p.radiusY;
+        ctx.fillStyle = accent;
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(px, py, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      rafId = requestAnimationFrame(render);
+    };
+
+    render();
+    return () => cancelAnimationFrame(rafId);
+  }, [perfTier, reducedMotion, themeMode, mouseOffset.x, mouseOffset.y]);
 
   const tickerItems = [
     { tag: "Availability", value: "Open for Research & Dev" },
@@ -67,13 +135,13 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* Main grid container */}
-      <div className="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-5 sm:px-10 lg:grid-cols-12 lg:gap-8 lg:px-14">
+      <div className="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-5 sm:px-10 lg:grid-cols-12 lg:gap-6 lg:px-14">
         {/* Left: Expressive Typography + Intro + Actions */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-7"
+          className="lg:col-span-6 xl:col-span-7"
         >
           {/* Availability pill */}
           <div className="mb-5 inline-flex items-center gap-2.5 rounded border border-outline-2 bg-charcoal/80 px-3 py-1.5 font-mono text-micro uppercase tracking-[0.25em] text-muted">
@@ -83,7 +151,7 @@ export const HeroSection: React.FC = () => {
 
           <h1
             id="home-title"
-            className="font-display-ax text-[clamp(2.8rem,6.2vw,6.2rem)] leading-[0.84] tracking-tight"
+            className="font-display-ax text-[clamp(2.8rem,5.8vw,5.8rem)] leading-[0.84] tracking-tight"
           >
             <span className="title-outline block font-medium">
               {PROFILE.headlineTop}
@@ -96,9 +164,7 @@ export const HeroSection: React.FC = () => {
           {/* Technical tags between hairline rules */}
           <div className="mt-6 flex items-center gap-3 overflow-x-auto whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.22em] text-accent/70">
             <span className="h-px w-8 flex-none bg-accent/30" aria-hidden="true" />
-            <span>
-              [ {PROFILE.heroTags.join(" · ")} ]
-            </span>
+            <span>[ {PROFILE.heroTags.join(" · ")} ]</span>
             <span className="h-px flex-1 bg-accent/20" aria-hidden="true" />
           </div>
 
@@ -146,53 +212,63 @@ export const HeroSection: React.FC = () => {
           </button>
         </motion.div>
 
-        {/* Right: Profile Visual + Developer Statistics HUD */}
+        {/* Right: Borderless Animated Standing Formal Figure + Developer Stats HUD */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col gap-6 lg:col-span-5"
+          className="flex flex-col items-center gap-5 lg:col-span-6 xl:col-span-5"
         >
-          {/* Technical Portrait Frame using user's actual photo */}
-          <div
-            className="relative overflow-hidden rounded-md border border-outline-2 bg-charcoal/70 p-2"
-            style={{
-              transform:
-                perfTier === "high" && !reducedMotion
-                  ? `translate3d(${mouseOffset.x * 0.4}px, ${mouseOffset.y * 0.4}px, 0)`
-                  : undefined,
-              transition: "transform 0.25s ease-out",
-            }}
-          >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded bg-void sm:aspect-[16/10] lg:aspect-[4/3]">
+          {/* Borderless Standing Visual Stage */}
+          <div className="relative flex w-full items-center justify-center py-2">
+            {/* Animated Particle & Orbital Aura Canvas */}
+            <canvas
+              ref={auraCanvasRef}
+              width={440}
+              height={520}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 m-auto h-full w-full max-w-[440px]"
+            />
+
+            {/* Floating / Breathing Full-Body Standing Portrait (No Box!) */}
+            <motion.div
+              animate={
+                perfTier !== "saver" && !reducedMotion
+                  ? { y: [0, -8, 0] }
+                  : undefined
+              }
+              transition={
+                perfTier !== "saver" && !reducedMotion
+                  ? { duration: 5.5, repeat: Infinity, ease: "easeInOut" }
+                  : undefined
+              }
+              style={{
+                transform:
+                  perfTier === "high" && !reducedMotion
+                    ? `translate3d(${mouseOffset.x * 0.45}px, ${mouseOffset.y * 0.35}px, 0)`
+                    : undefined,
+                transition: "transform 0.25s ease-out",
+              }}
+              className="relative z-10 flex flex-col items-center"
+            >
               <img
-                src={profileImg}
-                alt="Rangesh Pandian P. T."
-                className="h-full w-full object-cover object-top grayscale contrast-115 transition-all duration-700 hover:grayscale-0"
+                src={standingImg}
+                alt="Rangesh Pandian P. T. — Full Stack Developer and AI/ML Researcher"
+                className="h-[380px] w-auto select-none object-contain drop-shadow-[0_22px_36px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_22px_42px_rgba(255,255,255,0.08)] sm:h-[440px] lg:h-[480px]"
+                draggable={false}
               />
+              {/* Ground shadow ellipse */}
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"
+                className="mt-1 h-3 w-44 rounded-full bg-accent/15 blur-md"
                 aria-hidden="true"
               />
-              {/* HUD overlay labels */}
-              <div className="absolute left-3 top-3 flex items-center gap-2 rounded border border-outline-2 bg-charcoal/85 px-2.5 py-1 font-mono text-micro uppercase tracking-[0.2em] text-accent backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-slow" />
-                <span>SUBJECT_ID // RP_01</span>
-              </div>
-              <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between font-mono text-micro uppercase tracking-[0.2em]">
-                <div>
-                  <div className="font-semibold text-white">{PROFILE.name}</div>
-                  <div className="text-white/75">SRMIST · Kattankulathur</div>
-                </div>
-                <span className="text-white/70">VERIFIED</span>
-              </div>
-            </div>
+            </motion.div>
           </div>
 
           {/* Developer Statistics HUD */}
           <aside
             aria-label="Developer Statistics"
-            className="relative rounded-md border border-outline bg-charcoal/90 p-4 font-mono uppercase shadow-sm backdrop-blur-md"
+            className="relative w-full rounded-md border border-outline bg-charcoal/90 p-4 font-mono uppercase shadow-sm backdrop-blur-md"
           >
             {/* Corner brackets */}
             <span className="absolute left-0 top-0 h-4 w-4 border-l border-t border-accent/40" aria-hidden="true" />
