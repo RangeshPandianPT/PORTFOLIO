@@ -9,6 +9,7 @@ import { AboutSection } from "@/components/About/AboutSection";
 import { ExperienceSection } from "@/components/Experience/ExperienceSection";
 import { ResearchSection } from "@/components/Research/ResearchSection";
 import { ProjectsSection } from "@/components/Projects/ProjectsSection";
+import { OpenSourceSection } from "@/components/OpenSource/OpenSourceSection";
 import { SkillsSection } from "@/components/Skills/SkillsSection";
 import { AchievementsSection } from "@/components/Achievements/AchievementsSection";
 import { ContactSection } from "@/components/Contact/ContactSection";
@@ -37,6 +38,7 @@ const Index: React.FC = () => {
         <ExperienceSection />
         <ResearchSection />
         <ProjectsSection />
+        <OpenSourceSection />
         <SkillsSection />
         <AchievementsSection />
         <ContactSection />
