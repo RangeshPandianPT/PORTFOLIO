@@ -327,6 +327,15 @@ html[data-perf="saver"] * {
   }
 }
 
+/* Frosted-glass title bar on scroll */
+.titlebar-frosted {
+  background-color: color-mix(in srgb, var(--color-void) 86%, transparent);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid var(--color-outline);
+  box-shadow: 0 4px 24px -8px color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+
 /* Subtle link wipe */
 .link-wipe {
   position: relative;
