@@ -83,17 +83,17 @@ export const NavDock: React.FC = () => {
         </span>
       </button>
 
-      {/* Bottom-right floating navigation dock */}
+      {/* Navigation dock: top-right dropdown on mobile (unobstructed bottom), bottom-right floating dock on desktop */}
       <nav
         aria-label="Main navigation"
-        className="fixed bottom-4 right-4 z-[80] w-[calc(100vw-2rem)] max-w-[280px] sm:bottom-8 sm:right-10 sm:max-w-[300px]"
+        className="fixed right-4 top-16 z-[80] w-[calc(100vw-2rem)] max-w-[290px] sm:right-10 sm:top-20 lg:bottom-8 lg:top-auto lg:max-w-[300px]"
       >
         {/* Expandable directory panel */}
         <div
-          className={`mb-2 overflow-hidden rounded-lg border border-outline-2 bg-charcoal/95 shadow-xl backdrop-blur-xl transition-all duration-300 ${
+          className={`overflow-hidden rounded-lg border border-outline-2 bg-charcoal/95 shadow-xl backdrop-blur-xl transition-all duration-300 lg:mb-2 ${
             navOpen
               ? "pointer-events-auto max-h-[75vh] translate-y-0 opacity-100"
-              : "pointer-events-none max-h-0 translate-y-3 opacity-0 border-transparent"
+              : "pointer-events-none max-h-0 -translate-y-2 opacity-0 border-transparent lg:translate-y-3"
           }`}
         >
           <div className="p-4">
@@ -199,14 +199,14 @@ export const NavDock: React.FC = () => {
           </div>
         </div>
 
-        {/* Collapsed pill trigger */}
+        {/* Collapsed pill trigger (desktop only; mobile uses top-right Menu button) */}
         <button
           type="button"
           onClick={() => setNavOpen((prev) => !prev)}
           aria-expanded={navOpen}
           aria-label="Toggle navigation directory"
           data-cursor="hover"
-          className="flex w-full items-center justify-between rounded-lg border border-outline-2 bg-charcoal/95 px-4 py-3 shadow-lg backdrop-blur-xl transition-colors hover:border-accent/60"
+          className="hidden w-full items-center justify-between rounded-lg border border-outline-2 bg-charcoal/95 px-4 py-3 shadow-lg backdrop-blur-xl transition-colors hover:border-accent/60 lg:flex"
         >
           <span className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-accent">
             <span className="text-muted">[{currentNav.index}]</span>
