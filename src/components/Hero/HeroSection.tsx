@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowDown, ArrowUpRight, FileText, Mail } from "lucide-react";
 import standingImg from "@/assets/rangesh-standing.png";
 import { PROFILE } from "@/data/profile";
 import { EXPERIENCE_ITEMS } from "@/data/experience";
@@ -142,6 +142,20 @@ export const HeroSection: React.FC = () => {
                 <ScrambleText text="Get In Touch" />
               </span>
             </button>
+
+            <a
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="hover"
+              className="inline-flex items-center gap-2 rounded border border-outline-2 bg-charcoal/85 px-4 py-3 font-mono text-xs uppercase tracking-[0.2em] text-muted backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              <span>
+                <ScrambleText text="Resume" />
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
         </motion.div>
 
