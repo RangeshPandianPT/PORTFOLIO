@@ -27,7 +27,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "Immutable structured audit trail for every intercepted agent action",
     ],
     technologies: ["Python", "LLMs", "AI Security", "Agentic AI"],
-    githubUrl: "https://github.com/RangeshPandianPT",
+    githubUrl: "https://github.com/RangeshPandianPT/AgentFirewall",
   },
   {
     id: "verifiable-observability",
@@ -44,7 +44,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "Automated benchmark suite for adversarial and edge-case agent behavior",
     ],
     technologies: ["Python", "LLMs", "Runtime Verification", "AI Safety"],
-    githubUrl: "https://github.com/RangeshPandianPT",
+    githubUrl: "https://github.com/RangeshPandianPT/Verifiable-Observability-agentic-ai",
   },
   {
     id: "automated-liver-fibrosis-staging",
@@ -61,29 +61,12 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "Published in IEEE Xplore with explainable AI interpretability",
     ],
     technologies: ["PyTorch", "ConvNeXt", "MedNeXt", "DeiT", "ResNet"],
-    githubUrl: "https://github.com/RangeshPandianPT",
+    githubUrl: "https://github.com/RangeshPandianPT/Liver-fibrosis-staging",
     liveUrl: "https://ieeexplore.ieee.org/document/11708973",
   },
   {
-    id: "cuda-traffic-density",
-    index: "04",
-    title: "CUDA Accelerated Traffic Density Estimation",
-    category: "GPU Computing · Computer Vision",
-    shortDescription:
-      "A computer vision system for traffic density estimation with GPU acceleration and performance benchmarking.",
-    detailedDescription:
-      "Leverages CUDA-accelerated image processing and object detection pipelines to compute real-time vehicular density metrics with comparative CPU vs. GPU throughput benchmarks.",
-    architectureHighlights: [
-      "CUDA-accelerated frame preprocessing and inference pipeline",
-      "Real-time object detection and spatial density estimation",
-      "Throughput and latency benchmarking across compute backends",
-    ],
-    technologies: ["Python", "CUDA", "Computer Vision", "Object Detection"],
-    githubUrl: "https://github.com/RangeshPandianPT",
-  },
-  {
     id: "adaptive-kg-rag",
-    index: "05",
+    index: "04",
     title: "Adaptive Knowledge Graph-Enhanced RAG",
     category: "Knowledge Graphs · LLMs",
     shortDescription:
@@ -96,23 +79,6 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "Grounded answer synthesis with traceable source context",
     ],
     technologies: ["Python", "RAG", "Knowledge Graphs", "LLMs"],
-    githubUrl: "https://github.com/RangeshPandianPT",
-  },
-  {
-    id: "enterprise-erp-system",
-    index: "06",
-    title: "Enterprise Resource Planning System",
-    category: "Full Stack · Enterprise",
-    shortDescription:
-      "A full-stack ERP solution with client management, project management, inventory, employee operations, payments, and AI-agent automation.",
-    detailedDescription:
-      "Production ERP platform built for B&N Technologies uniting operational modules, role-based REST APIs, Supabase data workflows, and automated AI-agent assistance.",
-    architectureHighlights: [
-      "Unified client, project, inventory, employee, and payment modules",
-      "MERN stack + Supabase hybrid data & authentication architecture",
-      "Integrated AI-agent automation for operational workflows",
-    ],
-    technologies: ["React", "Node.js", "Express", "MongoDB", "Supabase"],
     githubUrl: "https://github.com/RangeshPandianPT",
   },
 ];

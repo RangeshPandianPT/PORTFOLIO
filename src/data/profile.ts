@@ -15,6 +15,7 @@ export const PROFILE = {
   location: "Chennai, IN",
   github: "https://github.com/RangeshPandianPT",
   linkedin: "https://www.linkedin.com/in/rangeshpandian-pt-428b04325/",
+  resumeUrl: "https://drive.google.com/file/d/1wwKNrkzIQVHuwGnQWikw6KmW75lSz-IX/view?usp=sharing",
   legacyPortfolio: "https://rangesh-portfolio.netlify.app/",
   interests: [
     "Artificial Intelligence and Machine Learning",
@@ -46,7 +47,8 @@ export const NAV_ITEMS: NavItem[] = [
   { index: "03", id: "experience", label: "Experience" },
   { index: "04", id: "research", label: "Research" },
   { index: "05", id: "projects", label: "Projects" },
-  { index: "06", id: "skills", label: "Skills" },
-  { index: "07", id: "achievements", label: "Achievements" },
-  { index: "08", id: "contact", label: "Contact" },
+  { index: "06", id: "opensource", label: "Open Source" },
+  { index: "07", id: "skills", label: "Skills" },
+  { index: "08", id: "achievements", label: "Achievements" },
+  { index: "09", id: "contact", label: "Contact" },
 ];
