@@ -22,7 +22,7 @@ export const SkillsSection: React.FC = () => {
         <div className="mb-10 flex flex-col justify-between gap-4 border-b border-outline pb-6 sm:flex-row sm:items-end">
           <div>
             <div className="mb-3 flex items-center gap-3 font-mono text-micro uppercase tracking-[0.28em] text-muted">
-              <span>[06]</span>
+              <span>[07]</span>
               <span className="h-px w-8 bg-outline-2" />
               <span>Technical_Stack</span>
             </div>

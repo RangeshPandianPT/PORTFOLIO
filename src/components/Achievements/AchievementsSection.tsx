@@ -17,7 +17,7 @@ export const AchievementsSection: React.FC = () => {
         <div className="mb-12 flex flex-col justify-between gap-4 border-b border-outline pb-6 sm:flex-row sm:items-end">
           <div>
             <div className="mb-3 flex items-center gap-3 font-mono text-micro uppercase tracking-[0.28em] text-muted">
-              <span>[07]</span>
+              <span>[08]</span>
               <span className="h-px w-8 bg-outline-2" />
               <span>Education_And_Milestones</span>
             </div>

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
-import { AlertCircle, ArrowUpRight, CheckCircle2, Github, Linkedin, Mail, Send } from "lucide-react";
+import { AlertCircle, ArrowUpRight, CheckCircle2, FileText, Github, Linkedin, Mail, Send } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { useSystemConfig } from "@/hooks/useSystemConfig";
 
@@ -110,7 +110,7 @@ export const ContactSection: React.FC = () => {
           <div className="space-y-8 lg:col-span-5">
             <div>
               <div className="mb-3 flex items-center gap-3 font-mono text-micro uppercase tracking-[0.28em] text-muted">
-                <span>[08]</span>
+                <span>[09]</span>
                 <span className="h-px w-8 bg-outline-2" />
                 <span>Establish_Connection</span>
               </div>
@@ -163,6 +163,20 @@ export const ContactSection: React.FC = () => {
                 <span className="flex items-center gap-3">
                   <Github className="h-4 w-4 text-muted" />
                   <span className="font-mono text-xs text-accent">GitHub · RangeshPandianPT</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4 text-dim" />
+              </a>
+
+              <a
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="hover"
+                className="flex items-center justify-between rounded border border-outline bg-charcoal/60 px-4 py-3 transition-colors hover:border-accent/50"
+              >
+                <span className="flex items-center gap-3">
+                  <FileText className="h-4 w-4 text-muted" />
+                  <span className="font-mono text-xs text-accent">View Resume (PDF)</span>
                 </span>
                 <ArrowUpRight className="h-4 w-4 text-dim" />
               </a>
