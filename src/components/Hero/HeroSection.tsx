@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight, FileText, Mail } from "lucide-react";
 import standingImg from "@/assets/rangesh-standing.png";
 import { PROFILE } from "@/data/profile";
@@ -34,8 +34,14 @@ const AnimatedCounter: React.FC<{ target: number }> = ({ target }) => {
 
 export const HeroSection: React.FC = () => {
   const { scrollToSection, perfTier, reducedMotion } = useSystemConfig();
-  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
   const sectionRef = useRef<HTMLElement>(null);
+
+  const rawPX = useMotionValue(0);
+  const rawPY = useMotionValue(0);
+  const springPX = useSpring(rawPX, { stiffness: 150, damping: 14, mass: 0.65 });
+  const springPY = useSpring(rawPY, { stiffness: 150, damping: 14, mass: 0.65 });
+  const tiltY = useTransform(springPX, [-60, 60], [-9, 9]);
+  const tiltX = useTransform(springPY, [-38, 38], [7, -7]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -45,12 +51,19 @@ export const HeroSection: React.FC = () => {
   const portraitScrollY = useTransform(scrollYProgress, [0, 1], [0, 48]);
   const portraitOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35]);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+  const handlePortraitMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (perfTier === "saver" || reducedMotion) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 16;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
-    setMouseOffset({ x, y });
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    // Pronounced bounded movement within its hero space (±60px horizontal, ±38px vertical)
+    rawPX.set(nx * -120);
+    rawPY.set(ny * -76);
+  };
+
+  const handlePortraitLeave = () => {
+    rawPX.set(0);
+    rawPY.set(0);
   };
 
   const tickerItems = [
@@ -64,7 +77,6 @@ export const HeroSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="home"
-      onMouseMove={handleMouseMove}
       aria-labelledby="home-title"
       className="relative isolate flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden pb-16 pt-24 sm:pt-28"
     >
@@ -164,25 +176,27 @@ export const HeroSection: React.FC = () => {
           initial={reducedMotion ? false : { opacity: 0, scale: 0.96, y: 24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          onMouseMove={handlePortraitMove}
+          onMouseLeave={handlePortraitLeave}
           style={
             perfTier !== "saver" && !reducedMotion
-              ? { y: portraitScrollY, opacity: portraitOpacity }
+              ? { y: portraitScrollY, opacity: portraitOpacity, perspective: 900 }
               : undefined
           }
           className="relative z-10 flex items-end justify-center self-end lg:col-span-5 lg:justify-end"
         >
-          <div
+          <motion.div
             style={{
-              transform:
-                perfTier === "high" && !reducedMotion
-                  ? `translate3d(${mouseOffset.x * 0.45}px, ${mouseOffset.y * 0.3}px, 0)`
-                  : undefined,
-              transition: "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+              x: perfTier !== "saver" && !reducedMotion ? springPX : 0,
+              y: perfTier !== "saver" && !reducedMotion ? springPY : 0,
+              rotateX: perfTier !== "saver" && !reducedMotion ? tiltX : 0,
+              rotateY: perfTier !== "saver" && !reducedMotion ? tiltY : 0,
               WebkitMaskImage:
                 "linear-gradient(to bottom, rgba(0,0,0,1) 66%, rgba(0,0,0,0.82) 82%, rgba(0,0,0,0) 100%)",
               maskImage:
                 "linear-gradient(to bottom, rgba(0,0,0,1) 66%, rgba(0,0,0,0.82) 82%, rgba(0,0,0,0) 100%)",
             }}
+            data-cursor="hover"
             className="relative flex w-full justify-center lg:justify-end"
           >
             <img
@@ -191,7 +205,7 @@ export const HeroSection: React.FC = () => {
               draggable={false}
               className="h-auto w-full max-w-[330px] select-none object-contain object-bottom contrast-[1.04] grayscale-[14%] transition-all duration-700 hover:grayscale-0 sm:h-[520px] sm:w-auto sm:max-w-none lg:h-[600px] xl:h-[660px]"
             />
-          </div>
+          </motion.div>
         </motion.div>
       </div>
 
