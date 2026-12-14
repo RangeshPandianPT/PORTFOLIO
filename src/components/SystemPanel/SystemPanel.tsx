@@ -70,7 +70,7 @@ export const SystemPanel: React.FC = () => {
         role="dialog"
         aria-label="System Configuration"
         aria-hidden={!settingsOpen}
-        className={`fixed z-[95] overflow-y-auto border border-outline-2 bg-charcoal/95 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 ${
+        className={`fixed z-[95] overflow-y-auto border border-outline-2 bg-charcoal p-5 shadow-2xl transition-all duration-300 ${
           settingsOpen
             ? "pointer-events-auto visible opacity-100"
             : "pointer-events-none invisible opacity-0"

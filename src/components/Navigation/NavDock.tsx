@@ -90,7 +90,7 @@ export const NavDock: React.FC = () => {
       >
         {/* Expandable directory panel */}
         <div
-          className={`overflow-hidden rounded-lg border border-outline-2 bg-charcoal/95 shadow-xl backdrop-blur-xl transition-all duration-300 lg:mb-2 ${
+          className={`overflow-hidden rounded-lg border border-outline-2 bg-charcoal shadow-2xl transition-all duration-300 lg:mb-2 ${
             navOpen
               ? "pointer-events-auto max-h-[75vh] translate-y-0 opacity-100"
               : "pointer-events-none max-h-0 -translate-y-2 opacity-0 border-transparent lg:translate-y-3"
@@ -206,7 +206,7 @@ export const NavDock: React.FC = () => {
           aria-expanded={navOpen}
           aria-label="Toggle navigation directory"
           data-cursor="hover"
-          className="hidden w-full items-center justify-between rounded-lg border border-outline-2 bg-charcoal/95 px-4 py-3 shadow-lg backdrop-blur-xl transition-colors hover:border-accent/60 lg:flex"
+          className="hidden w-full items-center justify-between rounded-lg border border-outline-2 bg-charcoal px-4 py-3 shadow-lg transition-colors hover:border-accent/60 lg:flex"
         >
           <span className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-accent">
             <span className="text-muted">[{currentNav.index}]</span>

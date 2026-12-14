@@ -31,6 +31,18 @@ export const Preloader: React.FC = () => {
 
   const ready = count >= 100;
 
+  useEffect(() => {
+    if (entered) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        enterWorkspace(musicChoice);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [entered, enterWorkspace, musicChoice]);
+
   return (
     <AnimatePresence>
       {!entered && (
@@ -64,19 +76,24 @@ export const Preloader: React.FC = () => {
               />
             </div>
 
-            <div className="min-h-[44px] flex items-center justify-center">
+            <div className="min-h-[54px] flex flex-col items-center justify-center gap-2">
               {ready ? (
-                <motion.button
-                  type="button"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  onClick={() => enterWorkspace(musicChoice)}
-                  data-cursor="hover"
-                  className="group flex items-center gap-3 border border-accent/40 bg-charcoal px-6 py-2.5 font-mono text-micro uppercase tracking-[0.3em] text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-void"
-                >
-                  <span>Enter Workspace</span>
-                  <span className="inline-block h-1.5 w-1.5 bg-current" />
-                </motion.button>
+                <>
+                  <motion.button
+                    type="button"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    onClick={() => enterWorkspace(musicChoice)}
+                    data-cursor="hover"
+                    className="group flex items-center gap-3 border border-accent/40 bg-charcoal px-6 py-2.5 font-mono text-micro uppercase tracking-[0.3em] text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-void"
+                  >
+                    <span>Enter Workspace</span>
+                    <span className="inline-block h-1.5 w-1.5 bg-current" />
+                  </motion.button>
+                  <span className="hidden font-mono text-[9px] uppercase tracking-[0.22em] text-dim sm:inline">
+                    [ Press Enter ]
+                  </span>
+                </>
               ) : (
                 <button
                   type="button"
