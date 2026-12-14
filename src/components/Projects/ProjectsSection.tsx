@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Github, Layers } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Github, Layers } from "lucide-react";
 import { FEATURED_PROJECTS } from "@/data/projects";
 import { useSystemConfig } from "@/hooks/useSystemConfig";
 
@@ -61,13 +61,27 @@ export const ProjectsSection: React.FC = () => {
                     <Layers className="h-3.5 w-3.5 text-dim transition-colors group-hover:text-accent" />
                   </div>
 
-                  {/* Stylized schematic preview header */}
-                  <div className="mt-4 flex items-center justify-between rounded border border-outline bg-void/70 px-4 py-3 font-mono text-micro uppercase tracking-[0.2em] text-dim">
-                    <span>MODULE // {project.id.toUpperCase()}</span>
-                    <span className="flex items-center gap-1.5 text-accent/80">
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent/70" />
-                      <span>READY</span>
-                    </span>
+                  {/* Visual Architecture Pipeline Strip */}
+                  <div className="mt-4 rounded border border-outline bg-void/70 p-3">
+                    <div className="mb-2 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-dim">
+                      <span>ARCHITECTURE_FLOW</span>
+                      <span className="flex items-center gap-1.5 text-accent/80">
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent/70" />
+                        <span>PIPELINE</span>
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {project.pipeline.map((step, stepIdx) => (
+                        <React.Fragment key={step}>
+                          <span className="rounded border border-outline-2 bg-charcoal/90 px-2 py-1 font-mono text-[10px] text-accent">
+                            {step}
+                          </span>
+                          {stepIdx < project.pipeline.length - 1 && (
+                            <ArrowRight className="h-3 w-3 flex-none text-dim" aria-hidden="true" />
+                          )}
+                        </React.Fragment>
+                      ))}
+                    </div>
                   </div>
 
                   <h3 className="mt-5 font-display text-2xl font-bold text-accent transition-transform duration-300 group-hover:translate-x-1">

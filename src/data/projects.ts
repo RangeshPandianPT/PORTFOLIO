@@ -5,6 +5,7 @@ export interface ProjectItem {
   category: string;
   shortDescription: string;
   detailedDescription: string;
+  pipeline: string[];
   architectureHighlights: string[];
   technologies: string[];
   githubUrl: string;
@@ -21,6 +22,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "An intelligent security layer between AI agents and external tools, designed to detect malicious instructions, validate actions, prevent unauthorized execution, and maintain audit trails.",
     detailedDescription:
       "Intercepts tool-call payloads and agent reasoning steps at runtime to block prompt injection, privilege escalation, and unsafe external side effects before execution.",
+    pipeline: ["Agent Prompt", "Firewall Gate", "Policy Check", "Audit Log", "Tool Exec"],
     architectureHighlights: [
       "Policy-driven action validation gate between LLM planners and tool executors",
       "Prompt-injection and malicious instruction detection pipeline",
@@ -38,6 +40,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "A runtime verification framework for evaluating reasoning consistency and constraint compliance in multi-turn LLM agents.",
     detailedDescription:
       "Tracks multi-turn agent state, checks invariant constraints across reasoning chains, and flags drift or policy violations during live execution.",
+    pipeline: ["Multi-Turn Trace", "State Monitor", "Invariant Check", "Constraint Pass"],
     architectureHighlights: [
       "Multi-turn reasoning consistency evaluator with constraint assertions",
       "Real-time telemetry for agent tool calls and intermediate thoughts",
@@ -55,6 +58,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "A transformer-based weighted soft voting ensemble for automated liver fibrosis staging using medical imaging.",
     detailedDescription:
       "Combines ConvNeXt V2, MedNeXt, DeiT, and ResNet-50 in a weighted soft-voting ensemble to classify METAVIR F0–F4 fibrosis stages with explainable visual attributions.",
+    pipeline: ["Medical Scan", "4-Backbone Ensemble", "Soft Voting", "METAVIR F0–F4"],
     architectureHighlights: [
       "Hybrid CNN + Vision Transformer ensemble (ConvNeXt V2, MedNeXt, DeiT, ResNet-50)",
       "METAVIR F0–F4 clinical staging classification pipeline",
@@ -73,6 +77,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "A knowledge graph-enhanced retrieval-augmented generation system for more reliable AI question answering.",
     detailedDescription:
       "Fuses structured entity-relation graph traversal with dense vector retrieval to reduce hallucinations and improve multi-hop reasoning accuracy.",
+    pipeline: ["Query Router", "KG + Vector Retrieval", "Context Fusion", "Grounded Answer"],
     architectureHighlights: [
       "Hybrid graph + vector retrieval for multi-hop context assembly",
       "Adaptive query routing based on entity density and question complexity",
