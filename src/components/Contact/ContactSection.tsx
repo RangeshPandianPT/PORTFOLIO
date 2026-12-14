@@ -68,21 +68,30 @@ export const ContactSection: React.FC = () => {
     setFeedback("");
 
     try {
-      emailjs.init(publicKey);
-      await emailjs.send(serviceId, templateId, {
-        name: form.name.trim(),
-        email: form.email.trim(),
-        title: form.subject.trim(),
-        message: form.message.trim(),
-      });
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name: form.name.trim(),
+          email: form.email.trim(),
+          title: form.subject.trim(),
+          subject: form.subject.trim(),
+          message: form.message.trim(),
+        },
+        { publicKey }
+      );
       setStatus("sent");
       setFeedback("Message transmitted successfully. I will get back to you soon.");
       setForm({ name: "", email: "", subject: "", message: "" });
       setErrors({});
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Failed to transmit message.";
+    } catch (err: unknown) {
+      const emailErr = err as { text?: string; status?: number; message?: string };
+      const msg =
+        emailErr?.text ||
+        emailErr?.message ||
+        (err instanceof Error ? err.message : "Network or EmailJS configuration error.");
       setStatus("error");
-      setFeedback(`Submission failed: ${msg}`);
+      setFeedback(`Submission failed${emailErr?.status ? ` (${emailErr.status})` : ""}: ${msg}`);
     }
   };
 
