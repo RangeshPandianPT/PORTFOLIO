@@ -1,6 +1,6 @@
 export const PROFILE = {
-  name: "Rangesh Pandian P. T.",
-  shortName: "Rangesh Pandian",
+  name: "Rangesh Pandian P.T.",
+  shortName: "Rangesh",
   handle: "RANGESH.DEV",
   year: "2026",
   title: "Full Stack Developer | AI/ML Researcher",
@@ -25,14 +25,16 @@ export const PROFILE = {
     "Agentic AI and AI Security",
     "GPU Accelerated Computing",
   ],
-  stats: {
-    academicLevel: "3rd Year B.Tech CSE",
-    institution: "SRM Institute of Science and Technology",
-    researchDomain: "Artificial Intelligence",
-    developmentFocus: "Full Stack Development",
-    currentRole: "AI Research Intern",
-    researchInterest: "Computer Vision and Deep Learning",
-  },
+
+stats: {
+  academicLevel: "3rd Year B.Tech Computer Science and Engineering",
+  institution: "SRM Institute of Science and Technology",
+  researchDomain: "Artificial Intelligence and Machine Learning",
+  developmentFocus: "AI/ML Engineering, Full-Stack Development, and Software Engineering",
+  currentRole: "AI Research Intern at IIT Madras Research Park (HTIC)",
+  researchInterest: "Computer Vision, Deep Learning, Agentic AI, and LLM Systems",
+},
+
 };
 
 export interface NavItem {

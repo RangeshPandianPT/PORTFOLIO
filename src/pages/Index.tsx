@@ -2,6 +2,7 @@ import React from "react";
 import { Preloader } from "@/components/chrome/Preloader";
 import { CustomCursor } from "@/components/chrome/CustomCursor";
 import { ViewportFrame } from "@/components/chrome/ViewportFrame";
+import { CommandPalette } from "@/components/chrome/CommandPalette";
 import { SystemPanel } from "@/components/SystemPanel/SystemPanel";
 import { NavDock } from "@/components/Navigation/NavDock";
 import { HeroSection } from "@/components/Hero/HeroSection";
@@ -28,6 +29,7 @@ const Index: React.FC = () => {
       <Preloader />
       <CustomCursor />
       <ViewportFrame />
+      <CommandPalette />
       <SystemPanel />
       <NavDock />
 

@@ -1,19 +1,23 @@
 import React, { useEffect, useState } from "react";
-import { Settings } from "lucide-react";
-import { PROFILE } from "@/data/profile";
+import { Command, Settings } from "lucide-react";
+import { NAV_ITEMS, PROFILE } from "@/data/profile";
 import { useSystemConfig } from "@/hooks/useSystemConfig";
 import { PullChainSwitch } from "./PullChainSwitch";
 
 export const ViewportFrame: React.FC = () => {
   const {
+    activeSection,
     scrollProgress,
     setSettingsOpen,
     setNavOpen,
+    setCommandOpen,
     navOpen,
     scrollToSection,
   } = useSystemConfig();
   const [timeStr, setTimeStr] = useState("--:--:--");
   const [scrolled, setScrolled] = useState(false);
+
+  const currentNav = NAV_ITEMS.find((n) => n.id === activeSection) || NAV_ITEMS[0];
 
   useEffect(() => {
     const updateClock = () => {
@@ -74,15 +78,36 @@ export const ViewportFrame: React.FC = () => {
           </span>
         </div>
 
-        {/* Top-center: Live Local Time */}
-        <div className="hidden items-center gap-2 rounded-full border border-outline bg-charcoal/85 px-3.5 py-1.5 font-mono text-micro uppercase tracking-[0.2em] text-muted shadow-sm backdrop-blur-md md:flex">
+        {/* Top-center: Live Local Time + Active Section Badge on Scroll */}
+        <div className="hidden items-center gap-2.5 rounded-full border border-outline bg-charcoal/85 px-3.5 py-1.5 font-mono text-micro uppercase tracking-[0.2em] text-muted shadow-sm backdrop-blur-md md:flex">
           <span>{PROFILE.location}</span>
           <span className="text-dim">·</span>
           <span className="tabular-nums text-accent">{timeStr}</span>
+          {scrolled && (
+            <>
+              <span className="text-dim">|</span>
+              <span className="text-accent font-semibold">
+                [{currentNav.index}] {currentNav.label}
+              </span>
+            </>
+          )}
         </div>
 
-        {/* Top-right: Controls + Hanging Pull-Chain Theme Switch */}
+        {/* Top-right: Command Palette (⌘K) + Mobile System/Menu + Hanging Pull-Chain */}
         <div className="relative flex flex-none items-center gap-2 sm:gap-3">
+          {/* Command Palette trigger */}
+          <button
+            type="button"
+            onClick={() => setCommandOpen(true)}
+            data-cursor="hover"
+            aria-label="Open command palette"
+            title="Quick Command Menu (Ctrl+K)"
+            className="flex h-9 items-center gap-1.5 rounded-full border border-outline-2 bg-charcoal/90 px-2.5 font-mono text-micro uppercase tracking-[0.18em] text-muted shadow-sm backdrop-blur-md transition-colors hover:border-accent hover:text-accent sm:px-3"
+          >
+            <Command className="h-3.5 w-3.5 text-accent" />
+            <span className="hidden sm:inline">K</span>
+          </button>
+
           {/* Mobile System & Menu controls */}
           <div className="flex items-center gap-2 lg:hidden">
             <button
@@ -127,7 +152,7 @@ export const ViewportFrame: React.FC = () => {
             </button>
           </div>
 
-          {/* Tactile Pull-Chain hanging from top-right edge without stretching the title bar height */}
+          {/* Tactile Pull-Chain hanging from top-right edge */}
           <div className="relative h-9 w-9">
             <div className="absolute right-0 top-0 z-30">
               <PullChainSwitch />

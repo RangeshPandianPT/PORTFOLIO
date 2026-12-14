@@ -43,6 +43,8 @@ interface SystemConfigContextValue {
   setSettingsOpen: React.Dispatch<React.SetStateAction<boolean>>;
   navOpen: boolean;
   setNavOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  commandOpen: boolean;
+  setCommandOpen: React.Dispatch<React.SetStateAction<boolean>>;
   reducedMotion: boolean;
   scrollToSection: (id: string) => void;
 }
@@ -86,6 +88,7 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const [scrollProgress, setScrollProgress] = useState(0);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -345,6 +348,8 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
         setSettingsOpen,
         navOpen,
         setNavOpen,
+        commandOpen,
+        setCommandOpen,
         reducedMotion,
         scrollToSection,
       }}
