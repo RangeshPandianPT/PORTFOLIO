@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Moon, Settings, Sun, X } from "lucide-react";
-import { BRAND_SWATCHES, PerfTier, useSystemConfig } from "@/hooks/useSystemConfig";
+import { AUDIO_TRACKS, BRAND_SWATCHES, PerfTier, useSystemConfig } from "@/hooks/useSystemConfig";
 
 export const SystemPanel: React.FC = () => {
   const {
@@ -12,6 +12,8 @@ export const SystemPanel: React.FC = () => {
     setPerfTier,
     audioEnabled,
     setAudioEnabled,
+    audioTrack,
+    setAudioTrack,
     settingsOpen,
     setSettingsOpen,
   } = useSystemConfig();
@@ -205,40 +207,46 @@ export const SystemPanel: React.FC = () => {
               </span>
             </button>
 
-            <button
-              type="button"
-              role="radio"
-              aria-checked={audioEnabled}
-              onClick={() => setAudioEnabled(true)}
-              data-cursor="hover"
-              className={`flex w-full items-center justify-between rounded border px-3 py-2.5 text-left transition-colors ${
-                audioEnabled
-                  ? "border-accent/60 bg-surface text-accent"
-                  : "border-outline-2 bg-void/40 text-muted hover:border-outline-2/80 hover:text-accent"
-              }`}
-            >
-              <div>
-                <div className="font-mono text-xs font-medium">Ambient</div>
-                <div className="font-mono text-micro text-dim">Ambient / Lo-fi Synth</div>
-              </div>
-              <div className="flex items-end gap-1 h-3.5" aria-hidden="true">
-                <span
-                  className={`w-0.5 bg-current transition-all ${
-                    audioEnabled ? "h-3 animate-pulse" : "h-1 opacity-40"
+            {AUDIO_TRACKS.map((track) => {
+              const active = audioEnabled && audioTrack === track.id;
+              return (
+                <button
+                  key={track.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setAudioTrack(track.id)}
+                  data-cursor="hover"
+                  className={`flex w-full items-center justify-between rounded border px-3 py-2.5 text-left transition-colors ${
+                    active
+                      ? "border-accent/60 bg-surface text-accent"
+                      : "border-outline-2 bg-void/40 text-muted hover:border-outline-2/80 hover:text-accent"
                   }`}
-                />
-                <span
-                  className={`w-0.5 bg-current transition-all ${
-                    audioEnabled ? "h-2 animate-pulse" : "h-1.5 opacity-40"
-                  }`}
-                />
-                <span
-                  className={`w-0.5 bg-current transition-all ${
-                    audioEnabled ? "h-3.5 animate-pulse" : "h-1 opacity-40"
-                  }`}
-                />
-              </div>
-            </button>
+                >
+                  <div>
+                    <div className="font-mono text-xs font-medium">{track.title}</div>
+                    <div className="font-mono text-micro text-dim">{track.subtitle}</div>
+                  </div>
+                  <div className="flex items-end gap-1 h-3.5" aria-hidden="true">
+                    <span
+                      className={`w-0.5 bg-current transition-all ${
+                        active ? "h-3 animate-pulse" : "h-1 opacity-40"
+                      }`}
+                    />
+                    <span
+                      className={`w-0.5 bg-current transition-all ${
+                        active ? "h-2 animate-pulse" : "h-1.5 opacity-40"
+                      }`}
+                    />
+                    <span
+                      className={`w-0.5 bg-current transition-all ${
+                        active ? "h-3.5 animate-pulse" : "h-1 opacity-40"
+                      }`}
+                    />
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </section>
 

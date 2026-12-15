@@ -4,6 +4,21 @@ import { NAV_ITEMS } from "@/data/profile";
 export type ThemeMode = "light" | "dark";
 export type BrandId = "white" | "cyan" | "emerald" | "amber" | "rose" | "violet";
 export type PerfTier = "high" | "medium" | "saver";
+export type AudioTrackId = "track-1" | "track-2" | "track-3" | "track-4";
+
+export interface AudioTrack {
+  id: AudioTrackId;
+  title: string;
+  subtitle: string;
+  src: string;
+}
+
+export const AUDIO_TRACKS: AudioTrack[] = [
+  { id: "track-1", title: "Midnight Lo-Fi", subtitle: "Chill / Study Beats", src: "/audio/track-1.mp3" },
+  { id: "track-2", title: "Neural Drift", subtitle: "Deep Ambient Synth", src: "/audio/track-2.mp3" },
+  { id: "track-3", title: "Neon Pulse", subtitle: "Electronic / Future Groove", src: "/audio/track-3.mp3" },
+  { id: "track-4", title: "Orbital Horizon", subtitle: "Atmospheric Chillwave", src: "/audio/track-4.mp3" },
+];
 
 export interface BrandSwatch {
   id: BrandId;
@@ -35,6 +50,8 @@ interface SystemConfigContextValue {
   audioEnabled: boolean;
   setAudioEnabled: (enabled: boolean) => void;
   toggleAudio: () => void;
+  audioTrack: AudioTrackId;
+  setAudioTrack: (track: AudioTrackId) => void;
   entered: boolean;
   enterWorkspace: (startAudio?: boolean) => void;
   activeSection: string;
@@ -83,6 +100,15 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
   });
 
   const [audioEnabled, setAudioEnabledState] = useState(false);
+  const [audioTrack, setAudioTrackState] = useState<AudioTrackId>(() => {
+    try {
+      const saved = localStorage.getItem("rp:track") as AudioTrackId | null;
+      if (saved && AUDIO_TRACKS.some((t) => t.id === saved)) return saved;
+    } catch {
+      // ignore
+    }
+    return "track-1";
+  });
   const [entered, setEntered] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -91,9 +117,7 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const [commandOpen, setCommandOpen] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const masterGainRef = useRef<GainNode | null>(null);
-  const oscNodesRef = useRef<OscillatorNode[]>([]);
+  const audioElRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -169,84 +193,67 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
   }, [themeMode, brand, perfTier, applyThemeMode, applyBrand]);
 
   const stopAmbientAudio = useCallback(() => {
-    const ctx = audioCtxRef.current;
-    const gain = masterGainRef.current;
-    if (ctx && gain) {
-      try {
-        gain.gain.cancelScheduledValues(ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
-        setTimeout(() => {
-          if (audioCtxRef.current && audioCtxRef.current.state === "running") {
-            audioCtxRef.current.suspend().catch(() => {});
-          }
-        }, 280);
-      } catch {
-        // ignore
-      }
+    if (audioElRef.current) {
+      audioElRef.current.pause();
     }
     setAudioEnabledState(false);
   }, []);
 
-  const startAmbientAudio = useCallback(() => {
+  const playTrack = useCallback((trackId: AudioTrackId) => {
+    const track = AUDIO_TRACKS.find((t) => t.id === trackId) ?? AUDIO_TRACKS[0];
+    setAudioTrackState(track.id);
     try {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!AudioCtx) return;
+      localStorage.setItem("rp:track", track.id);
+    } catch {
+      // ignore
+    }
 
-      if (!audioCtxRef.current) {
-        const ctx = new AudioCtx();
-        const master = ctx.createGain();
-        master.gain.setValueAtTime(0.0001, ctx.currentTime);
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(420, ctx.currentTime);
-        filter.Q.setValueAtTime(1.2, ctx.currentTime);
-
-        filter.connect(master);
-        master.connect(ctx.destination);
-
-        const freqs = [65.41, 98.0, 155.56, 233.08];
-        const oscs: OscillatorNode[] = freqs.map((f, idx) => {
-          const osc = ctx.createOscillator();
-          osc.type = idx % 2 === 0 ? "sine" : "triangle";
-          osc.frequency.setValueAtTime(f, ctx.currentTime);
-          osc.detune.setValueAtTime((idx - 1.5) * 4, ctx.currentTime);
-          const oscGain = ctx.createGain();
-          oscGain.gain.setValueAtTime(idx === 0 ? 0.35 : 0.16, ctx.currentTime);
-          osc.connect(oscGain);
-          oscGain.connect(filter);
-          osc.start();
-          return osc;
-        });
-
-        audioCtxRef.current = ctx;
-        masterGainRef.current = master;
-        oscNodesRef.current = oscs;
+    try {
+      if (!audioElRef.current) {
+        const el = new Audio();
+        el.loop = true;
+        el.volume = 0.35;
+        el.preload = "auto";
+        audioElRef.current = el;
       }
 
-      const ctx = audioCtxRef.current;
-      const gain = masterGainRef.current;
-      if (ctx.state === "suspended") {
-        ctx.resume().catch(() => {});
+      const el = audioElRef.current;
+      if (el.dataset.trackId !== track.id) {
+        el.src = track.src;
+        el.dataset.trackId = track.id;
+        el.currentTime = 0;
       }
-      if (gain) {
-        gain.gain.cancelScheduledValues(ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.08, ctx.currentTime + 0.8);
+
+      const playPromise = el.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            setAudioEnabledState(true);
+          })
+          .catch(() => {
+            setAudioEnabledState(false);
+          });
+      } else {
+        setAudioEnabledState(true);
       }
-      setAudioEnabledState(true);
     } catch {
       setAudioEnabledState(false);
     }
   }, []);
 
+  const setAudioTrack = useCallback(
+    (trackId: AudioTrackId) => {
+      playTrack(trackId);
+    },
+    [playTrack]
+  );
+
   const setAudioEnabled = useCallback(
     (enabled: boolean) => {
-      if (enabled) startAmbientAudio();
+      if (enabled) playTrack(audioTrack);
       else stopAmbientAudio();
     },
-    [startAmbientAudio, stopAmbientAudio]
+    [audioTrack, playTrack, stopAmbientAudio]
   );
 
   const toggleAudio = useCallback(() => {
@@ -255,15 +262,10 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
   useEffect(() => {
     return () => {
-      oscNodesRef.current.forEach((o) => {
-        try {
-          o.stop();
-        } catch {
-          // ignore
-        }
-      });
-      if (audioCtxRef.current) {
-        audioCtxRef.current.close().catch(() => {});
+      if (audioElRef.current) {
+        audioElRef.current.pause();
+        audioElRef.current.src = "";
+        audioElRef.current = null;
       }
     };
   }, []);
@@ -273,10 +275,10 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
       setEntered(true);
       document.body.removeAttribute("data-locked");
       if (startAudio) {
-        startAmbientAudio();
+        playTrack(audioTrack);
       }
     },
-    [startAmbientAudio]
+    [audioTrack, playTrack]
   );
 
   useEffect(() => {
@@ -340,6 +342,8 @@ export const SystemConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
         audioEnabled,
         setAudioEnabled,
         toggleAudio,
+        audioTrack,
+        setAudioTrack,
         entered,
         enterWorkspace,
         activeSection,
