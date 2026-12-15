@@ -203,7 +203,7 @@ export const HeroSection: React.FC = () => {
               src={standingImg}
               alt="Rangesh Pandian P. T. — Full Stack Developer and AI/ML Researcher"
               draggable={false}
-              className="h-auto w-full max-w-[330px] select-none object-contain object-bottom contrast-[1.04] grayscale-[14%] transition-all duration-700 hover:grayscale-0 sm:h-[520px] sm:w-auto sm:max-w-none lg:h-[600px] xl:h-[660px]"
+              className="h-[460px] w-auto max-w-none select-none object-contain object-bottom contrast-[1.04] grayscale-[14%] transition-all duration-700 hover:grayscale-0 min-[420px]:h-[500px] sm:h-[560px] lg:h-[600px] xl:h-[660px]"
             />
           </motion.div>
         </motion.div>
